@@ -5,6 +5,8 @@ RUN npm ci
 COPY index.html tsconfig.json vite.config.ts ./
 COPY public ./public
 COPY src ./src
+# Shared nav module lives in the server tree and is imported by src/ for types.
+COPY server/src/common/sidebar-nav.ts ./server/src/common/sidebar-nav.ts
 RUN npm run build
 
 FROM node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32 AS admin-build
@@ -13,6 +15,8 @@ RUN corepack enable && corepack prepare pnpm@11.2.2 --activate
 COPY admin/package.json admin/pnpm-lock.yaml admin/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY admin ./
+# Shared nav module lives in the server tree and is imported by admin/ for types.
+COPY server/src/common/sidebar-nav.ts /server/src/common/sidebar-nav.ts
 RUN pnpm build
 
 FROM nginx:1.31.4-alpine@sha256:db35bfc6b2951e7f8a72db5db120288c127ffaeeb4a6d4b95a26fead017d5913

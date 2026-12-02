@@ -1,8 +1,8 @@
 ALTER TABLE "SystemSetting"
-ADD COLUMN "sidebarCreationEnabled" BOOLEAN NOT NULL DEFAULT true,
-ADD COLUMN "sidebarCommerceEnabled" BOOLEAN NOT NULL DEFAULT true,
-ADD COLUMN "sidebarOfficeEnabled" BOOLEAN NOT NULL DEFAULT true,
-ADD COLUMN "sidebarPromptsEnabled" BOOLEAN NOT NULL DEFAULT true,
-ADD COLUMN "sidebarPluginsEnabled" BOOLEAN NOT NULL DEFAULT true,
-ADD COLUMN "sidebarProjectsEnabled" BOOLEAN NOT NULL DEFAULT true,
-ADD COLUMN "sidebarAssetsEnabled" BOOLEAN NOT NULL DEFAULT true;
+ADD COLUMN IF NOT EXISTS "sidebarCreationEnabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN IF NOT EXISTS "sidebarCommerceEnabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN IF NOT EXISTS "sidebarOfficeEnabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN IF NOT EXISTS "sidebarPromptsEnabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN IF NOT EXISTS "sidebarPluginsEnabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN IF NOT EXISTS "sidebarProjectsEnabled" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN IF NOT EXISTS "sidebarAssetsEnabled" BOOLEAN NOT NULL DEFAULT true;
