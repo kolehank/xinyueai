@@ -11,7 +11,7 @@
       <p>{{ error }}</p>
       <div class="shared-state__actions">
         <button type="button" :disabled="loading" @click="loadConversation">重新加载</button>
-        <RouterLink to="/chat">返回 Xinyue AI</RouterLink>
+        <RouterLink to="/chat">返回 {{ siteName }}</RouterLink>
       </div>
     </section>
     <article v-else-if="conversation" class="shared-conversation">
@@ -22,7 +22,7 @@
       </header>
       <div class="shared-messages">
         <section v-for="message in visibleMessages" :key="message.id" class="shared-message" :class="`is-${message.role.toLowerCase()}`">
-          <strong>{{ message.role === 'USER' ? '你' : 'Xinyue AI' }}</strong>
+          <strong>{{ message.role === 'USER' ? '你' : siteName }}</strong>
           <ChatMessageContent v-if="message.role === 'ASSISTANT'" class="shared-message__content" :content="message.content" />
           <p v-else>{{ message.content }}</p>
         </section>
@@ -39,11 +39,13 @@ import BrandMark from '../components/BrandMark.vue'
 import ChatMessageContent from '../components/ChatMessageContent.vue'
 import { api } from '../services/api'
 import { formatLongDay as formatDate } from '../utils/datetime'
+import { useSiteName } from '../composables/useSiteName'
 
 interface SharedMessage { id: string; role: 'USER' | 'ASSISTANT' | 'SYSTEM' | 'TOOL'; content: string; model?: string | null; createdAt: string }
 interface SharedConversation { title: string; model: string; createdAt: string; sharedAt?: string | null; messages: SharedMessage[] }
 
 const route = useRoute()
+const siteName = useSiteName()
 const loading = ref(true)
 const error = ref('')
 const conversation = ref<SharedConversation | null>(null)

@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { api } from './services/api'
+import { FALLBACK_SITE_NAME } from './utils/brand'
 
 const LandingPage = () => import('./views/LandingPage.vue')
 const LoginPage = () => import('./views/LoginPage.vue')
@@ -20,7 +21,7 @@ const AdminRedirect = { render: () => null }
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name: 'landing', component: LandingPage, meta: { title: 'Xinyue AI' } },
+    { path: '/', name: 'landing', component: LandingPage, meta: { title: '' } },
     { path: '/login', name: 'login', component: LoginPage, meta: { title: '登录' } },
     { path: '/install', name: 'install', component: InstallPage, meta: { title: '初始化' } },
     {
@@ -93,5 +94,9 @@ router.beforeEach(async (to) => {
 
 router.afterEach((to) => {
   const title = String(to.meta.title || '').trim()
-  document.title = title && title !== 'Xinyue AI' ? `${title} | Xinyue AI` : 'Xinyue AI'
+  // 具体品牌名由 App.vue 的品牌 watch 在 catalog 就绪后统一刷新；
+  // 这里先按当前路由拼好结构，保证刷新/首屏不闪旧品牌名。
+  const current = document.title
+  const brand = current.includes(' | ') ? current.split(' | ').pop() || FALLBACK_SITE_NAME : FALLBACK_SITE_NAME
+  document.title = title && title !== brand ? `${title} | ${brand}` : brand
 })

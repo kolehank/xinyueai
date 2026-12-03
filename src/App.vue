@@ -7,9 +7,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NConfigProvider, NMessageProvider, darkTheme, type GlobalThemeOverrides } from 'naive-ui'
+import { useRoute } from 'vue-router'
 import { readStoredSettings } from './utils/settings-storage'
+import { applyBrandAssets, FALLBACK_SITE_NAME, resolveDocumentTitle } from './utils/brand'
+import { useCatalogStore } from './stores/catalog'
 
 const systemThemeQuery = window.matchMedia('(prefers-color-scheme: light)')
 
@@ -43,6 +46,21 @@ onBeforeUnmount(() => {
   systemThemeQuery.removeEventListener('change', applyStudioTheme)
 })
 const naiveTheme = computed(() => (themeName.value === 'light' ? null : darkTheme))
+
+// 品牌名与 logo 统一由这里驱动：catalog 每次加载完成都会重新求值，
+// 标签页标题跟随 settings.siteName，favicon 跟随 settings.siteLogoUrl。
+const catalog = useCatalogStore()
+const route = useRoute()
+const siteName = computed(() => catalog.settings.siteName || FALLBACK_SITE_NAME)
+watch(
+  () => [siteName.value, catalog.settings.siteLogoUrl, route.meta.title, catalog.loaded] as const,
+  () => {
+    const pageTitle = String(route.meta.title || '').trim()
+    document.title = resolveDocumentTitle(pageTitle, siteName.value)
+    applyBrandAssets(catalog.settings.siteLogoUrl)
+  },
+  { immediate: true },
+)
 
 const themeOverrides = computed<GlobalThemeOverrides>(() => ({
   common: {

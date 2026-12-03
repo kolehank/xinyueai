@@ -199,7 +199,8 @@ export class OfficeExportService {
       return this.publicAsset(existing)
     }
     const title = safeBaseName(conversation.title.replace(/^[^·]+·\s*/, ''))
-    const bytes = await this.render(format, title, content)
+    const brandName = (await this.prisma.systemSetting.findUnique({ where: { id: 'global' } }))?.siteName || 'DS AI'
+    const bytes = await this.render(format, title, content, brandName)
     this.assertOfficeFile(format, bytes)
     const name = `${title}.${format}`
     const asset = await this.assets.storeGenerated(userId, bytes, {
@@ -223,10 +224,10 @@ export class OfficeExportService {
     return this.prisma.agentRun.update({ where: { id: runId }, data: { artifactIds: [...new Set([...current, assetId])] } })
   }
 
-  private render(format: OfficeFormat, title: string, content: string) {
-    if (format === 'pptx') return this.renderPresentation(title, content)
-    if (format === 'xlsx') return this.renderWorkbook(title, content)
-    if (format === 'docx') return this.renderDocument(title, content)
+  private render(format: OfficeFormat, title: string, content: string, brandName: string) {
+    if (format === 'pptx') return this.renderPresentation(title, content, brandName)
+    if (format === 'xlsx') return this.renderWorkbook(title, content, brandName)
+    if (format === 'docx') return this.renderDocument(title, content, brandName)
     return Promise.resolve(Buffer.from(content, 'utf8'))
   }
 
@@ -241,7 +242,7 @@ export class OfficeExportService {
     if (required.some((entry) => !entries.has(entry))) throw new BadRequestException(`办公文件生成失败：${format} 缺少必要结构`)
   }
 
-  private async renderPresentation(title: string, content: string) {
+  private async renderPresentation(title: string, content: string, brandName: string) {
     const pptx = officegen('pptx')
     pptx.setDocTitle(title)
     pptx.setWidescreen(true)
@@ -250,7 +251,7 @@ export class OfficeExportService {
     cover.back = 'F7F8FA'
     cover.addShape(pptx.shapes.RECT, { x: 0, y: 0, cx: 12, cy: 540, fill: '2563EB', line: '2563EB' })
     cover.addText(title, { x: 66, y: 176, cx: 806, cy: 70, font_face: 'Microsoft YaHei', font_size: 30, bold: true, color: '111827', bodyProp: { normAutofit: 90000 } })
-    cover.addText('Xinyue AI · 办公中心', { x: 68, y: 256, cx: 396, cy: 28, font_face: 'Microsoft YaHei', font_size: 11, color: '64748B' })
+    cover.addText(`${brandName} · 办公中心`, { x: 68, y: 256, cx: 396, cy: 28, font_face: 'Microsoft YaHei', font_size: 11, color: '64748B' })
 
     const sections = parseSections(content, title)
     const contentSections = sections.length > 1 && sections[0].lines.length <= 1 ? sections.slice(1) : sections
@@ -289,9 +290,9 @@ export class OfficeExportService {
     })
   }
 
-  private async renderWorkbook(title: string, content: string) {
+  private async renderWorkbook(title: string, content: string, brandName: string) {
     const workbook = new ExcelJS.Workbook()
-    workbook.creator = 'Xinyue AI'
+    workbook.creator = brandName
     workbook.created = new Date()
     const tables = parseMarkdownTables(content)
     if (tables.length) {
@@ -320,7 +321,7 @@ export class OfficeExportService {
     return Buffer.from(await workbook.xlsx.writeBuffer())
   }
 
-  private async renderDocument(title: string, content: string) {
+  private async renderDocument(title: string, content: string, brandName: string) {
     const children: Paragraph[] = [new Paragraph({ text: title, heading: HeadingLevel.TITLE })]
     for (const rawLine of content.split(/\r?\n/)) {
       const line = rawLine.trim()
@@ -335,7 +336,7 @@ export class OfficeExportService {
         children.push(new Paragraph({ text: cleanMarkdown(line), spacing: { after: 140, line: 320 } }))
       }
     }
-    const document = new Document({ creator: 'Xinyue AI', title, description: '由 Xinyue AI 办公中心生成', sections: [{ children }] })
+    const document = new Document({ creator: brandName, title, description: `由 ${brandName} 办公中心生成`, sections: [{ children }] })
     return Packer.toBuffer(document)
   }
 }

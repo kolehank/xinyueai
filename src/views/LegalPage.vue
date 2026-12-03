@@ -1,7 +1,7 @@
 <template>
   <div class="legal-page">
     <header class="legal-header">
-      <RouterLink class="legal-brand" to="/" aria-label="Xinyue AI 首页"><span>X</span><strong>Xinyue AI</strong></RouterLink>
+      <RouterLink class="legal-brand" to="/" :aria-label="`${siteName} 首页`"><span>X</span><strong>{{ siteName }}</strong></RouterLink>
       <nav aria-label="公开信息导航">
         <RouterLink v-for="item in pages" :key="item.name" :to="item.path" :class="{ 'is-active': page?.slug === item.name }">{{ item.label }}</RouterLink>
       </nav>
@@ -36,7 +36,7 @@
     </main>
 
     <footer class="legal-footer">
-      <span>© 2026 Xinyue AI. 保留所有权利。</span>
+      <span>© 2026 {{ siteName }}. 保留所有权利。</span>
       <nav><RouterLink to="/about">关于我们</RouterLink><RouterLink to="/copyright">版权说明</RouterLink><RouterLink to="/terms">用户协议</RouterLink><RouterLink to="/privacy">隐私政策</RouterLink></nav>
     </footer>
   </div>
@@ -49,6 +49,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-vue-next'
 import DOMPurify from 'dompurify'
 import { api } from '../services/api'
 import { formatLongDay } from '../utils/datetime'
+import { useSiteName } from '../composables/useSiteName'
 
 type ContentPage = { slug: string; title: string; category: string; summary: string; contentHtml: string; publishedAt?: string | null; updatedAt: string }
 type ContentSummary = Pick<ContentPage, 'slug' | 'title' | 'category'>
@@ -62,6 +63,7 @@ const routePages = [
 ]
 
 const route = useRoute()
+const siteName = useSiteName()
 const page = ref<ContentPage | null>(null)
 const summaries = ref<ContentSummary[]>([])
 const loading = ref(false)
