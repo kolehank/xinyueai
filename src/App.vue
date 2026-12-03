@@ -11,7 +11,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { NConfigProvider, NMessageProvider, darkTheme, type GlobalThemeOverrides } from 'naive-ui'
 import { useRoute } from 'vue-router'
 import { readStoredSettings } from './utils/settings-storage'
-import { applyBrandAssets, FALLBACK_SITE_NAME, resolveDocumentTitle } from './utils/brand'
+import { applyBrandAssets, FALLBACK_SITE_NAME, resolveDocumentTitle, resolveMetaDescription } from './utils/brand'
 import { useCatalogStore } from './stores/catalog'
 
 const systemThemeQuery = window.matchMedia('(prefers-color-scheme: light)')
@@ -58,6 +58,10 @@ watch(
     const pageTitle = String(route.meta.title || '').trim()
     document.title = resolveDocumentTitle(pageTitle, siteName.value)
     applyBrandAssets(catalog.settings.siteLogoUrl)
+    const metaDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (metaDescription) {
+      metaDescription.setAttribute('content', resolveMetaDescription(metaDescription.getAttribute('content') || '', catalog.settings.siteName))
+    }
   },
   { immediate: true },
 )

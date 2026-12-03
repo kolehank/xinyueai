@@ -173,7 +173,7 @@
       </section>
 
       <p class="login-legal">
-        {{ t('login.legal', { site: siteName }) }} <RouterLink to="/terms">用户协议</RouterLink> 和 <RouterLink to="/privacy">隐私政策</RouterLink>。
+        {{ t('login.legal', { site: siteName }) }} <RouterLink to="/terms">{{ t('login.terms') }}</RouterLink> 和 <RouterLink to="/privacy">{{ t('login.privacy') }}</RouterLink>。
       </p>
     </section>
 

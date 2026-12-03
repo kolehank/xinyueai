@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { FALLBACK_SITE_NAME, formatSiteName, resolveDocumentTitle } from '../../src/utils/brand.ts'
+import { FALLBACK_SITE_NAME, resolveDocumentTitle, resolveMetaDescription } from '../../src/utils/brand.ts'
 
 test('默认品牌名为本人拍板的 DS AI', () => {
   assert.equal(FALLBACK_SITE_NAME, 'DS AI')
@@ -37,10 +37,15 @@ test('服务端品牌默认值为拍板的 DS AI（本人 2026-12-03 授权扩�
   assert.doesNotMatch(siteContent, /Xinyue/)
 })
 
-test('formatSiteName 替换全部 {site} 占位符', () => {
-  assert.equal(formatSiteName('登录 {site}', '示例站'), '登录 示例站')
-  assert.equal(formatSiteName('{site} 的 {site} 协议', '示例站'), '示例站 的 示例站 协议')
-  assert.equal(formatSiteName('无占位符', '示例站'), '无占位符')
+test('resolveMetaDescription 把静态默认描述开头替换为品牌名', () => {
+  // 默认名 DS AI：保持 index.html 静态描述原样
+  assert.equal(resolveMetaDescription('DS AI - 一站式 AI 工作台', 'DS AI'), 'DS AI - 一站式 AI 工作台')
+  // 自定义品牌名：开头的 DS AI 替换为品牌名
+  assert.equal(resolveMetaDescription('DS AI - 一站式 AI 工作台', 'MyCompany'), 'MyCompany - 一站式 AI 工作台')
+  // 中间出现 DS AI 不替换
+  assert.equal(resolveMetaDescription('使用 DS AI 构建应用', 'MyCompany'), '使用 DS AI 构建应用')
+  // 品牌名为空：保持原样
+  assert.equal(resolveMetaDescription('DS AI - 一站式 AI 工作台', ''), 'DS AI - 一站式 AI 工作台')
 })
 
 test('resolveDocumentTitle 拼接页面标题与品牌名', () => {

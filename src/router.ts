@@ -94,9 +94,8 @@ router.beforeEach(async (to) => {
 
 router.afterEach((to) => {
   const title = String(to.meta.title || '').trim()
-  // 具体品牌名由 App.vue 的品牌 watch 在 catalog 就绪后统一刷新；
-  // 这里先按当前路由拼好结构，保证刷新/首屏不闪旧品牌名。
-  const current = document.title
-  const brand = current.includes(' | ') ? current.split(' | ').pop() || FALLBACK_SITE_NAME : FALLBACK_SITE_NAME
+  // 品牌名具体由 App.vue 的品牌 watch 在 catalog 就绪后统一刷新；
+  // 这里直接按兜底品牌名拼结构，保证刷新/首屏不闪旧品牌名。
+  const brand = FALLBACK_SITE_NAME
   document.title = title && title !== brand ? `${title} | ${brand}` : brand
 })

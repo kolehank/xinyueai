@@ -1,6 +1,6 @@
-# Xinyue 图片工具 Worker
+# 图片工具 Worker
 
-这个容器按 Xinyue Local Worker 协议提供 `rembg` 抠图。它与 NestJS API 分开构建，模型缓存和本地推理依赖不会进入主应用镜像。
+这个容器按 Local Worker 协议提供 `rembg` 抠图。它与 NestJS API 分开构建，模型缓存和本地推理依赖不会进入主应用镜像。
 
 启动：
 
