@@ -118,10 +118,27 @@
     return true
   }
 
+  let loadSeq = 0
+
   async function load() {
-    if (!isEdit.value) return
+    const seq = ++loadSeq
+    if (!isEdit.value) {
+      Object.assign(form, {
+        title: '',
+        slug: `content-${Date.now()}`,
+        category: '法律与品牌',
+        summary: '',
+        contentHtml: '',
+        coverUrl: '',
+        published: false,
+        sortOrder: 0
+      })
+      return
+    }
+    const current = id.value
     await withLoading(async () => {
-      const item = await xinyueApi.contentPage(id.value)
+      const item = await xinyueApi.contentPage(current)
+      if (seq !== loadSeq || id.value !== current) return
       Object.assign(form, {
         title: item.title,
         slug: item.slug,
@@ -145,6 +162,12 @@
   }
 
   onMounted(load)
+  watch(id, () => {
+    void load()
+  })
+  onActivated(() => {
+    void load()
+  })
 </script>
 
 <style scoped lang="scss">
