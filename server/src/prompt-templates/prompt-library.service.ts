@@ -263,6 +263,7 @@ const SOURCES: PromptLibrarySource[] = [
   },
   {
     id: "published-works-image",
+    cacheRevision: 3,
     promptType: "IMAGE",
     upstreamName: "DS AI 公开作品",
     defaultDisplayName: "社区图片作品",
@@ -276,6 +277,7 @@ const SOURCES: PromptLibrarySource[] = [
   },
   {
     id: "xinyue-bundled-image",
+    cacheRevision: 3,
     promptType: "IMAGE",
     upstreamName: "DS AI 内置提示词",
     defaultDisplayName: "DS AI 内置图片提示词",
@@ -289,6 +291,7 @@ const SOURCES: PromptLibrarySource[] = [
   },
   {
     id: "xinyue-bundled-video",
+    cacheRevision: 3,
     promptType: "VIDEO",
     upstreamName: "DS AI 内置提示词",
     defaultDisplayName: "DS AI 内置视频提示词",
@@ -302,6 +305,7 @@ const SOURCES: PromptLibrarySource[] = [
   },
   {
     id: "published-works-video",
+    cacheRevision: 3,
     promptType: "VIDEO",
     upstreamName: "DS AI 公开作品",
     defaultDisplayName: "社区视频作品",

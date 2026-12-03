@@ -1,4 +1,4 @@
-# Xinyue IOPaint Worker
+# IOPaint Worker
 
 可选的独立 Worker，能力为 `iopaint-inpaint` 与 `iopaint-outpaint`。鉴权、幂等和取消语义与抠图 Worker 相同。模型在运行时下载到 `/models`，不进入 Git。
 

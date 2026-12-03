@@ -1,6 +1,6 @@
-# Xinyue 受控 ComfyUI 网关
+# 受控 ComfyUI 网关
 
-这个可选网关只把管理员挂载的 ComfyUI 工作流暴露给 Xinyue Local Worker 协议。用户不能提交工作流 JSON、节点 ID 或任意参数。
+这个可选网关只把管理员挂载的 ComfyUI 工作流暴露给 Local Worker 协议。用户不能提交工作流 JSON、节点 ID 或任意参数。
 
 每个 `/workflows/*.json` 必须包含：
 

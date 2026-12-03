@@ -1,4 +1,4 @@
-# Xinyue Real-ESRGAN Worker
+# Real-ESRGAN Worker
 
 可选的独立 Worker，能力为 `realesrgan-x2` 与 `realesrgan-x4`。上游权重在首次使用时下载到 `/models`，不提交进 Git。默认使用 CPU。GPU 部署必须换用匹配的 CUDA / PyTorch 基础镜像，并由运维人员自行验证。
 

@@ -305,7 +305,7 @@ const videoEntries: LocalPromptLibraryEntry[] = videoSeeds.map(([sourceId, title
     tags: [...tags, mediaTag],
     coverUrl: `/assets/inspirations/video/${name}.jpg`,
     previewVideoUrl: `/assets/inspirations/video/${name}.mp4`,
-    author: sourceId === 'video-ai-shortfilm' ? 'jnMetaCode / DS AI 编排' : sourceId === 'video-generateprompt' ? 'GeneratePrompt / DS AI 精选' : sourceId === 'video-youmind' ? 'YouMind / DS AI 精选' : 'Higgsfield / DS AI 编排',
+    author: sourceId === 'video-ai-shortfilm' ? 'jnMetaCode / 服务端编排' : sourceId === 'video-generateprompt' ? 'GeneratePrompt / 编辑精选' : sourceId === 'video-youmind' ? 'YouMind / 编辑精选' : 'Higgsfield / 服务端编排',
     modelName: 'Seedance / Kling / Veo / Sora',
   }
 })
