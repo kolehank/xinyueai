@@ -132,6 +132,9 @@
   }
 
   onMounted(() => load())
+  onActivated(() => {
+    void load()
+  })
 </script>
 
 <style scoped lang="scss">
