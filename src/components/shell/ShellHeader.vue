@@ -39,6 +39,7 @@ import { Archive, Menu, MessageCircleDashed, MoreHorizontal, Pin, PinOff, Share2
 import type { ConversationSummary, StudioMode } from '../../types'
 import { useAuthStore } from '../../stores/auth'
 import { useStudioStore } from '../../stores/studio'
+import { useSiteName } from '../../composables/useSiteName'
 import TaskCenter from './TaskCenter.vue'
 
 const props = defineProps<{
@@ -58,9 +59,10 @@ const chatActionsOpen = defineModel<boolean>('chatActionsOpen', { required: true
 
 const auth = useAuthStore()
 const studio = useStudioStore()
+const siteName = useSiteName()
 const { t } = useI18n()
 
-const mobileTitle = computed(() => ({ chat: 'Xinyue AI', images: t('workspace.creation'), videos: t('workspace.creation'), commerce: t('studio.commerce'), office: t('workspace.office'), prompts: t('workspace.prompts'), plugins: t('workspace.plugins'), workspace: '工作空间' } as Partial<Record<StudioMode, string>>)[props.activeMode] || '')
+const mobileTitle = computed(() => ({ chat: siteName.value, images: t('workspace.creation'), videos: t('workspace.creation'), commerce: t('studio.commerce'), office: t('workspace.office'), prompts: t('workspace.prompts'), plugins: t('workspace.plugins'), workspace: '工作空间' } as Partial<Record<StudioMode, string>>)[props.activeMode] || '')
 const currentConversation = computed(() => studio.conversations.find((item) => item.id === studio.currentConversationId) || null)
 const showTaskCenter = computed(() => ['chat', 'images', 'videos', 'commerce'].includes(props.activeMode))
 const showHeaderActions = computed(() => props.workspaceDataLoaded && auth.isAuthenticated && (props.activeMode === 'chat' || showTaskCenter.value))

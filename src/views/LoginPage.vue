@@ -4,9 +4,7 @@
       <header class="login-header">
         <RouterLink class="login-brand" to="/">
           <span class="login-brand__mark">X</span>
-          <strong>XINYUE</strong>
-          <i></i>
-          <span>AI</span>
+          <strong>{{ siteName }}</strong>
         </RouterLink>
         <div class="login-header__tools">
           <select v-model="locale" class="login-locale-select" aria-label="Language">
@@ -16,7 +14,7 @@
             <option value="ja">日本語</option>
             <option value="ko">한국어</option>
           </select>
-          <span class="login-account-pill">Xinyue AI 账户</span>
+          <span class="login-account-pill">{{ t('login.account', { site: siteName }) }}</span>
         </div>
       </header>
 
@@ -175,7 +173,7 @@
       </section>
 
       <p class="login-legal">
-        继续即表示你同意 Xinyue AI 的 <RouterLink to="/terms">用户协议</RouterLink> 和 <RouterLink to="/privacy">隐私政策</RouterLink>。
+        {{ t('login.legal', { site: siteName }) }} <RouterLink to="/terms">用户协议</RouterLink> 和 <RouterLink to="/privacy">隐私政策</RouterLink>。
       </p>
     </section>
 
@@ -206,7 +204,8 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const catalog = useCatalogStore()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
+const siteName = computed(() => catalog.settings.siteName || 'DS AI')
 
 const mode = ref<LoginMode>('password')
 const isRegister = ref(route.query.register === '1')

@@ -92,7 +92,8 @@
           <div class="account-credit"><span>创作点余额</span><strong><Sparkles :size="13" />{{ studio.credits }}</strong></div>
           <button type="button" @click="openUpgrade"><Sparkles :size="16" />{{ currentSubscription ? '查看升级方案' : '升级套餐' }}</button>
           <button type="button" @click="openSettings('teams')"><Users :size="16" />团队空间</button>
-          <button type="button" @click="openSettings('support')"><LifeBuoy :size="16" />帮助与客服</button>
+          <button v-if="supportExternalUrl" type="button" @click="openExternalSupport"><LifeBuoy :size="16" />帮助与客服</button>
+          <button v-else type="button" @click="openSettings('support')"><LifeBuoy :size="16" />帮助与客服</button>
           <button type="button" @click="openSettings('personalization')"><Palette :size="16" />{{ t('workspace.personalization') }}</button>
           <button type="button" @click="openSettings('account')"><UserRound :size="16" />{{ t('workspace.account') }}</button>
           <button type="button" @click="openSettings('general')"><Settings :size="16" />{{ t('workspace.settings') }}</button>
@@ -154,6 +155,7 @@ import { useAuthStore } from '../../stores/auth'
 import { useCatalogStore } from '../../stores/catalog'
 import { useStudioStore } from '../../stores/studio'
 import { firstSidebarPath, NESTED_NAV_CATALOG, navItemIsActive, visibleSidebarNav } from '../../utils/sidebar-nav'
+import { safeHttpNavigationUrl } from '../../utils/safe-url'
 import type {
   ExternalNavLinkItem,
   PublicSettings,
@@ -236,6 +238,18 @@ function groupLabel(conversation: ConversationSummary) {
 watch(conversationSearch, () => { recentVisibleCount.value = recentConversationPageSize })
 
 const currentPlanName = computed(() => props.currentSubscription?.plan.name || '免费版')
+// 后台配置了客服外链时，帮助与客服改为新窗口打开外部地址；空值维持内置工单面板。
+const supportExternalUrl = computed(() => {
+  const url = catalog.settings.supportUrl?.trim()
+  if (!url) return ''
+  return safeHttpNavigationUrl(url, window.location.origin)
+})
+function openExternalSupport() {
+  if (!supportExternalUrl.value) return
+  mobileOpen.value = false
+  accountOpen.value = false
+  window.open(supportExternalUrl.value, '_blank', 'noopener,noreferrer')
+}
 const homePath = computed(() => firstSidebarPath(props.publicSettings) || '/')
 const nestedIconMap: Record<string, Component> = {
   projects: FolderKanban,

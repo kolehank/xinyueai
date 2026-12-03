@@ -23,7 +23,7 @@
           <button type="button" :aria-label="isVideo ? '下载视频' : '下载图片'" :title="isVideo ? '下载视频' : '下载图片'" @click="emit('download')"><Download :size="18" /></button>
           <button class="danger" type="button" :aria-label="isVideo ? '删除视频' : '删除图片'" :title="isVideo ? '删除视频' : '删除图片'" @click="removeAsset"><Trash2 :size="18" /></button>
         </div>
-        <footer><p>{{ asset.prompt || (isVideo ? 'Xinyue AI 生成视频' : 'Xinyue AI 生成图片') }}</p></footer>
+        <footer><p>{{ asset.prompt || (isVideo ? `${siteName} 生成视频` : `${siteName} 生成图片`) }}</p></footer>
       </section>
     </div>
   </Teleport>
@@ -34,11 +34,13 @@ import { computed, onMounted, onUnmounted } from 'vue'
 import { Download, Hand, ImagePlus, Maximize2, MousePointer2, Quote, RefreshCw, Trash2, X, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import { useAssetPreviewTransform } from '../composables/useAssetPreviewTransform'
 import { useEscapeClose } from '../composables/useEscapeClose'
+import { useSiteName } from '../composables/useSiteName'
 import type { StudioAsset } from '../types'
 
 const props = defineProps<{ asset: StudioAsset }>()
 const emit = defineEmits<{ close: []; delete: []; download: []; reuse: []; quote: []; regenerate: [] }>()
 useEscapeClose(() => emit('close'))
+const siteName = useSiteName()
 const isVideo = computed(() => props.asset.kind === 'video' || Boolean(props.asset.mimeType?.startsWith('video/')))
 const {
   canvasStyle,

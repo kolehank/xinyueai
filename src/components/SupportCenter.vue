@@ -51,7 +51,7 @@
       </header>
       <div class="support-messages">
         <article v-for="message in ticket.messages" :key="message.id" :class="{ mine: message.authorType === 'USER' }">
-          <header><strong>{{ message.authorType === 'USER' ? '我' : 'Xinyue AI 客服' }}</strong><time>{{ formatDateTime(message.createdAt) }}</time></header>
+          <header><strong>{{ message.authorType === 'USER' ? '我' : `${siteName} 客服` }}</strong><time>{{ formatDateTime(message.createdAt) }}</time></header>
           <p>{{ message.body }}</p>
           <div v-if="message.attachments?.length" class="support-message-files"><a v-for="file in message.attachments" :key="file.id" :href="apiUrl(file.contentUrl)" target="_blank" rel="noopener noreferrer"><Paperclip :size="13" />{{ file.name }}</a></div>
         </article>
@@ -73,6 +73,7 @@ import { ArrowLeft, ChevronRight, CircleAlert, FileText, LifeBuoy, LoaderCircle,
 import { api, apiUrl } from '../services/api'
 import { uploadAsset } from '../utils/asset-upload'
 import { formatDay as formatDate, formatDayTime as formatDateTime } from '../utils/datetime'
+import { useSiteName } from '../composables/useSiteName'
 import EmptyState from './common/EmptyState.vue'
 
 type TicketStatus = 'OPEN' | 'IN_PROGRESS' | 'WAITING_USER' | 'RESOLVED' | 'CLOSED'
@@ -102,6 +103,7 @@ const replyBody = ref(''), replyAttachments = ref<Attachment[]>([])
 const createFileInput = ref<HTMLInputElement | null>(null), replyFileInput = ref<HTMLInputElement | null>(null)
 const activeCount = computed(() => tickets.value.filter((item) => !['RESOLVED', 'CLOSED'].includes(item.status)).length)
 const unreadCount = computed(() => tickets.value.filter((item) => item.hasUnread).length)
+const siteName = useSiteName()
 
 function pickFiles(input: HTMLInputElement | null) { input?.click() }
 function startCreate() { error.value = ''; createForm.value = { subject: '', category: categories[0], body: '', attachments: [] }; view.value = 'create' }

@@ -87,6 +87,8 @@ button {
   border-radius: 7px;
   color: #fff;
   display: inline-flex;
+  flex: 0 0 auto;
+  object-fit: cover;
   font-size: 19px;
   font-weight: 900;
   height: 31px;
