@@ -77,17 +77,17 @@
   import { Search } from '@element-plus/icons-vue'
   import { ElMessageBox } from 'element-plus'
   import { router } from '@/router'
-  import { contentApi as xinyueApi, type ContentPage } from '@/api/xinyue/content'
-  import { xinyueText as xt } from '@/locales/xinyue'
-  import { useXinyueAsync } from '@/hooks'
-  import { formatDateTime } from '@/utils/xinyue/formatters'
+  import { contentApi as daoshengApi, type ContentPage } from '@/api/daosheng/content'
+  import { daoshengText as xt } from '@/locales/daosheng'
+  import { useDaoshengAsync } from '@/hooks'
+  import { formatDateTime } from '@/utils/daosheng/formatters'
 
   defineOptions({ name: 'ArticleList' })
 
   const query = ref('')
   const status = ref('')
   const rows = ref<ContentPage[]>([])
-  const { loading, withLoading, withSaving } = useXinyueAsync()
+  const { loading, withLoading, withSaving } = useDaoshengAsync()
   const page = ref(1)
   const pageSize = 20
   const total = ref(0)
@@ -95,7 +95,7 @@
   async function load(reset = false) {
     if (reset) page.value = 1
     await withLoading(async () => {
-      const result = await xinyueApi.contentPages({
+      const result = await daoshengApi.contentPages({
         page: page.value,
         pageSize,
         q: query.value,
@@ -114,7 +114,7 @@
 
   async function togglePublish(item: ContentPage) {
     await withSaving(async () => {
-      await xinyueApi.saveContentPage({ published: !item.published }, item.id)
+      await daoshengApi.saveContentPage({ published: !item.published }, item.id)
       await load()
     })
   }
@@ -126,7 +126,7 @@
       { type: 'warning' }
     )
     await withSaving(async () => {
-      await xinyueApi.deleteContentPage(item.id)
+      await daoshengApi.deleteContentPage(item.id)
       await load()
     })
   }

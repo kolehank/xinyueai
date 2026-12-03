@@ -67,7 +67,7 @@
   import { HOME_PAGE_PATH } from '@/router'
   import { resetRouterStateNow } from '@/router/guards/beforeEach'
   import { useUserStore } from '@/store/modules/user'
-  import { xinyueText as xt } from '@/locales/xinyue'
+  import { daoshengText as xt } from '@/locales/daosheng'
 
   defineOptions({ name: 'Login' })
 
@@ -112,7 +112,7 @@
       const requestedPath =
         typeof route.query.redirect === 'string' ? route.query.redirect : HOME_PAGE_PATH
       const redirectPath =
-        requestedPath === '/xinyue/overview' || !requestedPath.startsWith('/')
+        requestedPath === '/daosheng/overview' || !requestedPath.startsWith('/')
           ? HOME_PAGE_PATH
           : requestedPath
       await router.replace(redirectPath)

@@ -198,7 +198,7 @@
   import { ElMessageBox } from 'element-plus'
   import { useRouter } from 'vue-router'
   import request from '@/utils/http'
-  import { xinyueLocale, xinyueText as xt } from '@/locales/xinyue'
+  import { daoshengLocale, daoshengText as xt } from '@/locales/daosheng'
 
   defineOptions({ name: 'SafeguardServer' })
 
@@ -349,7 +349,7 @@
     return 'info'
   }
   const formatDate = (value: string) =>
-    new Date(value).toLocaleString(xinyueLocale(), { hour12: false })
+    new Date(value).toLocaleString(daoshengLocale(), { hour12: false })
   const formatBytes = (value = 0) =>
     value >= 1024 ** 3
       ? `${(value / 1024 ** 3).toFixed(1)} GB`

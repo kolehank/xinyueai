@@ -152,18 +152,18 @@
 
 <script setup lang="ts">
   import {
-    dashboardApi as xinyueApi,
+    dashboardApi as daoshengApi,
     type Overview,
     type UsageReport
-  } from '@/api/xinyue/dashboard'
-  import { xinyueLocale, xinyueText as xt } from '@/locales/xinyue'
+  } from '@/api/daosheng/dashboard'
+  import { daoshengLocale, daoshengText as xt } from '@/locales/daosheng'
   import { router } from '@/router'
-  import { useXinyueAsync } from '@/hooks'
-  import { formatMicrosCny } from '@/utils/xinyue/formatters'
+  import { useDaoshengAsync } from '@/hooks'
+  import { formatMicrosCny } from '@/utils/daosheng/formatters'
 
   defineOptions({ name: 'Analysis' })
   const days = ref(30)
-  const { loading, withLoading } = useXinyueAsync()
+  const { loading, withLoading } = useDaoshengAsync()
   const report = ref<UsageReport | null>(null)
   const overview = ref<Overview | null>(null)
   const dateLabels = computed(() => report.value?.daily.map((item) => item.date.slice(5)) || [])
@@ -209,10 +209,10 @@
     },
     {
       label: xt('Token 用量'),
-      value: new Intl.NumberFormat(xinyueLocale()).format(
+      value: new Intl.NumberFormat(daoshengLocale()).format(
         (report.value?.summary.inputTokens || 0) + (report.value?.summary.outputTokens || 0)
       ),
-      note: `${xt('缓存')} ${new Intl.NumberFormat(xinyueLocale()).format(report.value?.summary.cachedInputTokens || 0)} · ${xt('推理')} ${new Intl.NumberFormat(xinyueLocale()).format(report.value?.summary.reasoningTokens || 0)}`,
+      note: `${xt('缓存')} ${new Intl.NumberFormat(daoshengLocale()).format(report.value?.summary.cachedInputTokens || 0)} · ${xt('推理')} ${new Intl.NumberFormat(daoshengLocale()).format(report.value?.summary.reasoningTokens || 0)}`,
       icon: 'ri:image-2-line',
       tone: 'purple'
     }
@@ -221,8 +221,8 @@
   async function load() {
     await withLoading(async () => {
       ;[report.value, overview.value] = await Promise.all([
-        xinyueApi.usageReport(days.value),
-        xinyueApi.overview()
+        daoshengApi.usageReport(days.value),
+        daoshengApi.overview()
       ])
     })
   }
@@ -244,7 +244,7 @@
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
-    link.download = `xinyue-analysis-${days.value}d.csv`
+    link.download = `daosheng-analysis-${days.value}d.csv`
     link.click()
     URL.revokeObjectURL(url)
   }

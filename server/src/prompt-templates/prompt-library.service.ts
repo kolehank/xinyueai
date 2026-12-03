@@ -276,7 +276,7 @@ const SOURCES: PromptLibrarySource[] = [
     reviewNote: "DaoSheng AI 内部公开作品",
   },
   {
-    id: "xinyue-bundled-image",
+    id: "daosheng-bundled-image",
     cacheRevision: 3,
     promptType: "IMAGE",
     upstreamName: "DaoSheng AI 内置提示词",
@@ -290,7 +290,7 @@ const SOURCES: PromptLibrarySource[] = [
     reviewNote: "DaoSheng AI 随程序发布的内置提示词",
   },
   {
-    id: "xinyue-bundled-video",
+    id: "daosheng-bundled-video",
     cacheRevision: 3,
     promptType: "VIDEO",
     upstreamName: "DaoSheng AI 内置提示词",
@@ -1059,8 +1059,8 @@ export class PromptLibraryService implements OnModuleInit {
     } catch (reason) {
       const fallbackItems = stale?.items.length
         ? stale.items
-        : source.id === "xinyue-bundled-image" ||
-          source.id === "xinyue-bundled-video"
+        : source.id === "daosheng-bundled-image" ||
+          source.id === "daosheng-bundled-video"
           ? await this.localItems(source)
         : localPromptLibraryEntries
             .filter((item) => item.sourceId === source.id)
@@ -1247,10 +1247,10 @@ export class PromptLibraryService implements OnModuleInit {
     const entries = await this.bundledEntries();
     return entries
       .filter((item) => {
-        if (source.id === "xinyue-bundled-image") {
+        if (source.id === "daosheng-bundled-image") {
           return !item.sourceId.startsWith("video-");
         }
-        if (source.id === "xinyue-bundled-video") {
+        if (source.id === "daosheng-bundled-video") {
           return item.sourceId.startsWith("video-");
         }
         return item.sourceId === source.id;

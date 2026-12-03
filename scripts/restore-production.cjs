@@ -38,7 +38,7 @@ function feed(file, args) {
 
 run(['stop', 'frontend', 'backend', 'redis'])
 run(['up', '-d', '--wait', '--wait-timeout', '180', 'postgres'])
-feed('database.dump', ['exec', '-T', 'postgres', 'pg_restore', '-U', 'flux', '-d', 'flux_studio', '--clean', '--if-exists', '--exit-on-error'])
+feed('database.dump', ['exec', '-T', 'postgres', 'pg_restore', '-U', 'daosheng', '-d', 'daosheng', '--clean', '--if-exists', '--exit-on-error'])
 feed('uploads.tar.gz', ['run', '--rm', '-T', '--no-deps', 'backend', 'sh', '-c', 'find /app/uploads -mindepth 1 -delete && tar xzf - -C /app/uploads'])
 feed('redis.tar.gz', ['run', '--rm', '-T', '--no-deps', 'redis', 'sh', '-c', 'find /data -mindepth 1 -delete && tar xzf - -C /data'])
 run(['up', '-d', '--wait', '--wait-timeout', '180', 'redis', 'backend', 'frontend'])

@@ -33,12 +33,12 @@ test('联网搜索预设不携带密钥且默认关闭', () => {
 })
 
 test('商品视觉、商业文案和知识服务助手绑定知识库检索', () => {
-  const required = ['xinyue_assistant_commerce', 'xinyue_assistant_copy', 'xinyue_assistant_support']
-  assert.ok(defaultToolPresets.some((item) => item.id === 'xinyue_tool_search' && item.key === 'knowledge_search' && item.enabled))
+  const required = ['daosheng_assistant_commerce', 'daosheng_assistant_copy', 'daosheng_assistant_support']
+  assert.ok(defaultToolPresets.some((item) => item.id === 'daosheng_tool_search' && item.key === 'knowledge_search' && item.enabled))
   for (const id of required) {
     const assistant = defaultAssistantPresets.find((item) => item.id === id)
     assert.ok(assistant)
-    assert.ok(assistant.toolIds.includes('xinyue_tool_search'))
+    assert.ok(assistant.toolIds.includes('daosheng_tool_search'))
     assert.ok(assistant.toolIds.length >= 3)
   }
 })
@@ -49,7 +49,7 @@ test('读取文件是默认启用的内置工具', () => {
   assert.equal(fileRead?.enabled, true)
   assert.equal(fileRead?.endpoint, '')
   for (const assistant of defaultAssistantPresets) {
-    assert.ok(assistant.toolIds.includes('xinyue_tool_file_read'))
+    assert.ok(assistant.toolIds.includes('daosheng_tool_file_read'))
   }
 })
 

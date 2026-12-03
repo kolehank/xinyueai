@@ -36,15 +36,15 @@
   import Dynamic from './modules/dynamic-stats.vue'
   import TodoList from './modules/todo-list.vue'
   import AboutProject from './modules/about-project.vue'
-  import { dashboardApi, type Overview } from '@/api/xinyue/dashboard'
-  import { customerApi, type AdminUser } from '@/api/xinyue/customers'
-  import { useXinyueAsync } from '@/hooks'
+  import { dashboardApi, type Overview } from '@/api/daosheng/dashboard'
+  import { customerApi, type AdminUser } from '@/api/daosheng/customers'
+  import { useDaoshengAsync } from '@/hooks'
 
   defineOptions({ name: 'Console' })
 
   const overview = ref<Overview | null>(null)
   const users = ref<AdminUser[]>([])
-  const { loading, withLoading } = useXinyueAsync()
+  const { loading, withLoading } = useDaoshengAsync()
 
   async function load() {
     await withLoading(async () => {

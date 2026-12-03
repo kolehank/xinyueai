@@ -146,18 +146,18 @@
 </template>
 
 <script setup lang="ts">
-  import { type Overview } from '@/api/xinyue/dashboard'
-  import { dashboardApi } from '@/api/xinyue/dashboard'
+  import { type Overview } from '@/api/daosheng/dashboard'
+  import { dashboardApi } from '@/api/daosheng/dashboard'
   import {
     commerceApi,
     type PaymentReconciliation,
     type PaymentSummary,
     type PaymentTransaction,
     type RechargePackage
-  } from '@/api/xinyue/commerce'
-  import { subscriptionApi, type SubscriptionPlan } from '@/api/xinyue/subscriptions'
+  } from '@/api/daosheng/commerce'
+  import { subscriptionApi, type SubscriptionPlan } from '@/api/daosheng/subscriptions'
   import { router } from '@/router'
-  import { xinyueLocale, xinyueText as xt } from '@/locales/xinyue'
+  import { daoshengLocale, daoshengText as xt } from '@/locales/daosheng'
   defineOptions({ name: 'Ecommerce' })
   const loading = ref(false)
   const overview = ref<Overview | null>(null)
@@ -190,7 +190,7 @@
   )
   const money = (cents: number) => `¥${(cents / 100).toFixed(2)}`
   const date = (value: string) =>
-    new Intl.DateTimeFormat(xinyueLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
+    new Intl.DateTimeFormat(daoshengLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
       new Date(value)
     )
   const go = (path: string) => router.push(path)

@@ -24,7 +24,7 @@ function capture(file, args) {
 function checksum(file) { return createHash('sha256').update(readFileSync(resolve(target, file))).digest('hex') }
 
 run(['up', '-d', '--wait', '--wait-timeout', '180', 'postgres'])
-capture('database.dump', ['exec', '-T', 'postgres', 'pg_dump', '-U', 'flux', '-Fc', 'flux_studio'])
+capture('database.dump', ['exec', '-T', 'postgres', 'pg_dump', '-U', 'daosheng', '-Fc', 'daosheng'])
 capture('uploads.tar.gz', ['run', '--rm', '-T', '--no-deps', 'backend', 'tar', 'czf', '-', '-C', '/app/uploads', '.'])
 run(['up', '-d', '--wait', '--wait-timeout', '180', 'redis'])
 run(['exec', '-T', 'redis', 'redis-cli', 'SAVE'])

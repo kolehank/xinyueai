@@ -72,6 +72,6 @@ export function adaptWorkflowRequest(key: string, input: Record<string, unknown>
     task: query,
     data,
     userId: context.userId,
-    source: 'xinyue-agent',
+    source: 'daosheng-agent',
   }
 }

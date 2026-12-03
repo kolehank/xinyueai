@@ -41,22 +41,22 @@
 
 <script setup lang="ts">
   import '@/assets/styles/core/md.scss'
-  import { contentApi as xinyueApi, type ContentPage } from '@/api/xinyue/content'
+  import { contentApi as daoshengApi, type ContentPage } from '@/api/daosheng/content'
   import { router } from '@/router'
-  import { xinyueText as xt } from '@/locales/xinyue'
+  import { daoshengText as xt } from '@/locales/daosheng'
   import { sanitizeHtml } from '@/utils/sanitize'
-  import { useXinyueAsync } from '@/hooks'
-  import { formatDateTime } from '@/utils/xinyue/formatters'
+  import { useDaoshengAsync } from '@/hooks'
+  import { formatDateTime } from '@/utils/daosheng/formatters'
 
   defineOptions({ name: 'ArticleDetail' })
   const route = useRoute()
   const page = ref<ContentPage | null>(null)
-  const { loading, withLoading } = useXinyueAsync()
+  const { loading, withLoading } = useDaoshengAsync()
   const sanitizedContent = computed(() => sanitizeHtml(page.value?.contentHtml || ''))
 
   async function load() {
     await withLoading(async () => {
-      page.value = await xinyueApi.contentPage(String(route.params.id))
+      page.value = await daoshengApi.contentPage(String(route.params.id))
     })
   }
   const edit = () =>

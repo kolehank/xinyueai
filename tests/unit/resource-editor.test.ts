@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildResourceEditorPayload, resourceEditorValue } from '../../admin/src/views/xinyue/operations/resource-editor.ts'
+import { buildResourceEditorPayload, resourceEditorValue } from '../../admin/src/views/daosheng/operations/resource-editor.ts'
 
 test('图片工具编辑值从 options 单一读取', () => {
   const row = { options: { toolKey: 'outpaint', toolType: 'OUTPAINT', steps: 42 } }

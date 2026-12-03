@@ -87,14 +87,14 @@
 </template>
 
 <script setup lang="ts">
-  import { contentApi as xinyueApi } from '@/api/xinyue/content'
+  import { contentApi as daoshengApi } from '@/api/daosheng/content'
   import { router } from '@/router'
-  import { xinyueText as xt } from '@/locales/xinyue'
-  import { useXinyueAsync } from '@/hooks'
+  import { daoshengText as xt } from '@/locales/daosheng'
+  import { useDaoshengAsync } from '@/hooks'
 
   defineOptions({ name: 'ArticlePublish' })
   const route = useRoute()
-  const { loading, saving, withLoading, withSaving } = useXinyueAsync()
+  const { loading, saving, withLoading, withSaving } = useDaoshengAsync()
   const id = computed(() => String(route.query.id || ''))
   const isEdit = computed(() => Boolean(id.value))
   const categories = ['法律与品牌', '产品公告', '使用帮助', '品牌资料']
@@ -137,7 +137,7 @@
     }
     const current = id.value
     await withLoading(async () => {
-      const item = await xinyueApi.contentPage(current)
+      const item = await daoshengApi.contentPage(current)
       if (seq !== loadSeq || id.value !== current) return
       Object.assign(form, {
         title: item.title,
@@ -155,7 +155,7 @@
   async function save(published: boolean) {
     if (!validate()) return
     await withSaving(async () => {
-      await xinyueApi.saveContentPage({ ...form, published }, id.value || undefined)
+      await daoshengApi.saveContentPage({ ...form, published }, id.value || undefined)
       ElMessage.success(published ? xt('内容已发布') : xt('草稿已保存'))
       router.push({ name: 'PublicContentPages' })
     })

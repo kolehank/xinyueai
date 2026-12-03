@@ -39,8 +39,8 @@
 </template>
 
 <script setup lang="ts">
-  import type { AdminUser } from '@/api/xinyue/customers'
-  import { xinyueText as xt } from '@/locales/xinyue'
+  import type { AdminUser } from '@/api/daosheng/customers'
+  import { daoshengText as xt } from '@/locales/daosheng'
 
   interface UserTableItem {
     username: string

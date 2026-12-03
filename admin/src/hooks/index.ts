@@ -1,6 +1,6 @@
 // 通用功能集合
 export { useCommon } from './core/useCommon'
-export { useXinyueAsync } from './core/useXinyueAsync'
+export { useDaoshengAsync } from './core/useDaoshengAsync'
 export { useCompactLayout } from './core/useCompactLayout'
 
 // 应用模式

@@ -206,7 +206,7 @@ export class ReferralService implements OnModuleInit {
 
   private fingerprint(value?: string) {
     if (!value) return ''
-    const secret = this.config.get<string>('SESSION_SECRET') || 'xinyue-referral'
+    const secret = this.config.get<string>('SESSION_SECRET') || 'daosheng-referral'
     return createHash('sha256').update(`${secret}:${value}`).digest('hex')
   }
 }

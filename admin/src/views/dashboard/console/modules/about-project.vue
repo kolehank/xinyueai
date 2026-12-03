@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
   import { useRouter } from 'vue-router'
-  import { xinyueText as xt } from '@/locales/xinyue'
+  import { daoshengText as xt } from '@/locales/daosheng'
 
   const router = useRouter()
 

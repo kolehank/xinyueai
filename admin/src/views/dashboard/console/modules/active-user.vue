@@ -37,8 +37,8 @@
   }
 
   // 最近9个月
-  import type { Overview } from '@/api/xinyue/dashboard'
-  import { xinyueText as xt } from '@/locales/xinyue'
+  import type { Overview } from '@/api/daosheng/dashboard'
+  import { daoshengText as xt } from '@/locales/daosheng'
   const { overview } = defineProps<{ overview: Overview | null }>()
 
   const xAxisLabels = computed(
@@ -70,7 +70,7 @@
     justify-content: center;
     gap: 8px;
     height: 13.7rem;
-    color: var(--xinyue-muted, var(--art-gray-600));
+    color: var(--daosheng-muted, var(--art-gray-600));
   }
 
   .chart-empty p {

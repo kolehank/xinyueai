@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-  import type { Overview } from '@/api/xinyue/dashboard'
-  import { xinyueText as xt } from '@/locales/xinyue'
+  import type { Overview } from '@/api/daosheng/dashboard'
+  import { daoshengText as xt } from '@/locales/daosheng'
   const { overview } = defineProps<{ overview: Overview | null }>()
   const list = computed(() => [
     {

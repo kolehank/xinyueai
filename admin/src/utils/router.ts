@@ -10,7 +10,7 @@ import AppConfig from '@/config'
 import NProgress from 'nprogress'
 import 'nprogress/nprogress.css'
 import i18n, { $t } from '@/locales'
-import { xinyueText } from '@/locales/xinyue'
+import { daoshengText } from '@/locales/daosheng'
 
 /** 扩展的路由配置类型 */
 export type AppRouteRecordRaw = RouteRecordRaw & {
@@ -47,11 +47,11 @@ export const setPageTitle = (to: RouteLocationNormalized): void => {
  */
 export const formatMenuTitle = (title: string): string => {
   if (title) {
-    // Menu titles may come from Art Design Pro or the Xinyue business module.
+    // Menu titles may come from Art Design Pro or the DaoSheng business module.
     if (i18n.global.te(title)) {
       return $t(title)
     }
-    return xinyueText(title)
+    return daoshengText(title)
   }
   return ''
 }

@@ -6,13 +6,13 @@ import request from '@/utils/http'
  * @returns 登录响应
  */
 export function fetchLogin(params: Api.Auth.LoginParams) {
-  return request.post<{ user: XinyueAdminIdentity }>({
+  return request.post<{ user: DaoshengAdminIdentity }>({
     url: '/v1/auth/admin/login',
     params
   })
 }
 
-export function toAdminUserInfo(user: XinyueAdminIdentity | null | undefined): Api.Auth.UserInfo {
+export function toAdminUserInfo(user: DaoshengAdminIdentity | null | undefined): Api.Auth.UserInfo {
   if (!user?.id || (user.role !== 'ADMIN' && user.role !== 'SUPER_ADMIN')) {
     throw new Error('管理员会话无效')
   }
@@ -31,10 +31,10 @@ export function toAdminUserInfo(user: XinyueAdminIdentity | null | undefined): A
  * @returns 用户信息
  */
 export function fetchGetUserInfo() {
-  return request.get<XinyueAdminIdentity>({ url: '/v1/auth/me' }).then(toAdminUserInfo)
+  return request.get<DaoshengAdminIdentity>({ url: '/v1/auth/me' }).then(toAdminUserInfo)
 }
 
-type XinyueAdminIdentity = {
+type DaoshengAdminIdentity = {
   id: string
   email?: string | null
   displayName?: string | null

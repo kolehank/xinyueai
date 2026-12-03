@@ -1,3 +1,5 @@
+name: daoshengai
+
 x-default-logging: &default-logging
   driver: json-file
   options:
@@ -29,13 +31,13 @@ services:
           cpus: "${POSTGRES_CPU_LIMIT:-2.0}"
           memory: "${POSTGRES_MEMORY_LIMIT:-1G}"
     environment:
-      POSTGRES_USER: flux
+      POSTGRES_USER: daosheng
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
-      POSTGRES_DB: flux_studio
+      POSTGRES_DB: daosheng
     volumes:
-      - xinyue_postgres:/var/lib/postgresql/data
+      - daosheng_postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U flux -d flux_studio"]
+      test: ["CMD-SHELL", "pg_isready -U daosheng -d daosheng"]
       interval: 5s
       timeout: 3s
       retries: 30
@@ -63,7 +65,7 @@ services:
           memory: "${REDIS_MEMORY_LIMIT:-512M}"
     command: redis-server --appendonly yes
     volumes:
-      - xinyue_redis:/data
+      - daosheng_redis:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -152,8 +154,8 @@ services:
       RESULT_TTL_SECONDS: ${LOCAL_WORKER_RESULT_TTL_SECONDS:-604800}
       REMBG_MODEL: ${LOCAL_WORKER_REMBG_MODEL:-u2net}
     volumes:
-      - xinyue_worker_models:/home/worker/.u2net
-      - xinyue_worker_data:/data
+      - daosheng_worker_models:/home/worker/.u2net
+      - daosheng_worker_data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health', timeout=3)"]
       interval: 15s
@@ -183,8 +185,8 @@ services:
       IOPAINT_MODEL: ${LOCAL_WORKER_IOPAINT_MODEL:-lama}
       DEVICE: ${LOCAL_WORKER_IOPAINT_DEVICE:-cpu}
     volumes:
-      - xinyue_iopaint_models:/models
-      - xinyue_iopaint_data:/data
+      - daosheng_iopaint_models:/models
+      - daosheng_iopaint_data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health', timeout=3)"]
       interval: 15s
@@ -214,8 +216,8 @@ services:
       DEVICE: ${LOCAL_WORKER_REALESRGAN_DEVICE:-cpu}
       REALESRGAN_TILE: ${LOCAL_WORKER_REALESRGAN_TILE:-0}
     volumes:
-      - xinyue_realesrgan_models:/models
-      - xinyue_realesrgan_data:/data
+      - daosheng_realesrgan_models:/models
+      - daosheng_realesrgan_data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health', timeout=3)"]
       interval: 15s
@@ -246,7 +248,7 @@ services:
       COMFYUI_TIMEOUT_SECONDS: ${COMFYUI_TIMEOUT_SECONDS:-600}
     volumes:
       - ${COMFYUI_WORKFLOW_DIR:-./workers/comfyui-gateway/workflows}:/workflows:ro
-      - xinyue_comfyui_gateway_data:/data
+      - daosheng_comfyui_gateway_data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/v1/health', timeout=3)"]
       interval: 15s
@@ -268,7 +270,7 @@ services:
     logging: *default-logging
     command: ["sh", "-c", "mkdir -p /uploads && chown 1000:1000 /uploads && chmod 770 /uploads"]
     volumes:
-      - xinyue_uploads:/uploads
+      - daosheng_uploads:/uploads
 
   backend:
     build:
@@ -288,7 +290,7 @@ services:
     env_file:
       - .env.production
     volumes:
-      - xinyue_uploads:/app/uploads
+      - daosheng_uploads:/app/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -324,9 +326,9 @@ services:
           memory: "${FRONTEND_MEMORY_LIMIT:-256M}"
     ports:
       # The frontend is the only host-facing service. Default to direct IP
-      # access; advanced deployments can set XINYUE_HTTP_BIND=127.0.0.1 and
+      # access; advanced deployments can set DAOSHENG_HTTP_BIND=127.0.0.1 and
       # place a TLS reverse proxy in front of the selected host port.
-      - "${XINYUE_HTTP_BIND:-0.0.0.0}:${XINYUE_HTTP_PORT:-8080}:8080"
+      - "${DAOSHENG_HTTP_BIND:-0.0.0.0}:${DAOSHENG_HTTP_PORT:-8080}:8080"
     depends_on:
       backend:
         condition: service_healthy
@@ -340,16 +342,16 @@ services:
       retries: 20
 
 volumes:
-  xinyue_postgres:
-  xinyue_redis:
-  xinyue_uploads:
-  xinyue_worker_models:
-  xinyue_worker_data:
-  xinyue_iopaint_models:
-  xinyue_iopaint_data:
-  xinyue_realesrgan_models:
-  xinyue_realesrgan_data:
-  xinyue_comfyui_gateway_data:
+  daosheng_postgres:
+  daosheng_redis:
+  daosheng_uploads:
+  daosheng_worker_models:
+  daosheng_worker_data:
+  daosheng_iopaint_models:
+  daosheng_iopaint_data:
+  daosheng_realesrgan_models:
+  daosheng_realesrgan_data:
+  daosheng_comfyui_gateway_data:
 
 networks:
   recommendations:
