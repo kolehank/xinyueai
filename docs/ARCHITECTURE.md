@@ -1,4 +1,4 @@
-# Xinyue AI 系统架构
+# DaoSheng AI 系统架构
 
 本文说明系统由哪些部分组成、一次请求如何流动，以及失败时停在哪个状态。它以文件和函数为锚点，不引用行号，因为行号会随重构漂移。依赖、许可证与参考边界见 [OPEN_SOURCE_AND_REFERENCES.md](OPEN_SOURCE_AND_REFERENCES.md)。
 
@@ -42,7 +42,7 @@ flowchart LR
 1. `BigInt.prototype.toJSON` 补丁（额度字段用 BigInt）
 2. Helmet
 3. Multipart：单文件 50 MB、单请求 10 个文件
-4. **带 Cookie 的写请求来源校验**（在 CORS 之前）：Origin 必须在 `WEB_ORIGIN` 白名单内，且写请求需带 `X-Xinyue-Request: 1`
+4. **带 Cookie 的写请求来源校验**（在 CORS 之前）：Origin 必须在 `WEB_ORIGIN` 白名单内，且写请求需带 `X-Daosheng-Request: 1`
 5. `ValidationPipe({ whitelist, forbidNonWhitelisted, transform })`
 6. `PrismaExceptionFilter`
 
@@ -284,7 +284,7 @@ PENDING ──预留+扣费──> RESERVED ──结算──> SETTLED
 ### 11.1 用户端
 
 - `src/main.ts` 并行加载公共模型目录与 Cookie 会话；`src/router.ts` 首次导航时探测 `GET /v1/auth/setup/status`，未安装统一导向 `/install`，后端暂不可用时不误判为未安装。
-- `src/services/api.ts` 统一 API 根、Cookie 凭据、超时、错误解析，并为写请求附加 `X-Xinyue-Request: 1`。本地会话只是界面提示，权威登录态由 `GET /v1/auth/session` 决定。
+- `src/services/api.ts` 统一 API 根、Cookie 凭据、超时、错误解析，并为写请求附加 `X-Daosheng-Request: 1`。本地会话只是界面提示，权威登录态由 `GET /v1/auth/session` 决定。
 - 聊天皮肤由后台 `SystemSetting.chatUiPreset` 全站设置（默认 `gpt`），配置在 `src/layouts/chat-presets.ts`。进入会话后，消息线程统一使用 `doubao` 线程布局。样式与令牌见 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)。
 - 左侧导航是站点级配置，`server/src/common/sidebar-nav.ts` 是唯一解析来源，用户端与管理端只保留各自的目录。
 

@@ -57,7 +57,7 @@ function setOpen(value: boolean) { internalOpen.value = value; emit('update:open
 function select(id: string) { emit('update:modelValue', id); setOpen(false) }
 function toggle() {
   const shouldOpen = !isOpen.value
-  if (shouldOpen) document.dispatchEvent(new Event('xinyue:close-popovers'))
+  if (shouldOpen) document.dispatchEvent(new Event('daosheng:close-popovers'))
   setOpen(shouldOpen)
   if (shouldOpen) { void load(); void nextTick(positionPopover) }
 }
@@ -80,6 +80,6 @@ function close() { setOpen(false); popoverStyle.value = { visibility: 'hidden' }
 watch(() => props.capability, () => { void load() })
 watch(() => auth.isAuthenticated, () => { void load() })
 watch(() => plugins.value.length, () => { if (isOpen.value) void nextTick(positionPopover) })
-onMounted(() => { void load(); document.addEventListener('xinyue:close-popovers', close); document.addEventListener('pointerdown', closeOnOutside); window.addEventListener('resize', positionPopover); window.addEventListener('scroll', positionPopover, true) })
-onUnmounted(() => { document.removeEventListener('xinyue:close-popovers', close); document.removeEventListener('pointerdown', closeOnOutside); window.removeEventListener('resize', positionPopover); window.removeEventListener('scroll', positionPopover, true) })
+onMounted(() => { void load(); document.addEventListener('daosheng:close-popovers', close); document.addEventListener('pointerdown', closeOnOutside); window.addEventListener('resize', positionPopover); window.addEventListener('scroll', positionPopover, true) })
+onUnmounted(() => { document.removeEventListener('daosheng:close-popovers', close); document.removeEventListener('pointerdown', closeOnOutside); window.removeEventListener('resize', positionPopover); window.removeEventListener('scroll', positionPopover, true) })
 </script>

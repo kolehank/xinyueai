@@ -1,6 +1,6 @@
 import { SetMetadata } from '@nestjs/common'
 
-export const IS_PUBLIC_ROUTE_KEY = 'xinyue:is-public-route'
+export const IS_PUBLIC_ROUTE_KEY = 'daosheng:is-public-route'
 
 /**
  * 标记匿名可访问的控制器/路由。全局 AuthGuard（见 app.module.ts 的 APP_GUARD）

@@ -368,14 +368,14 @@ function selectSkill(skill: OfficeSkill) {
   void nextTick(() => taskInput.value?.focus())
 }
 function toggleModeMenu() {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
   modeMenuOpen.value = !modeMenuOpen.value
   modelMenuOpen.value = false
   formatMenuOpen.value = false
   skillPanelOpen.value = false
 }
 function toggleModelMenu() {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
   modelMenuOpen.value = !modelMenuOpen.value
   modeMenuOpen.value = false
   formatMenuOpen.value = false
@@ -386,14 +386,14 @@ function selectOfficeModel(value: string) {
   modelMenuOpen.value = false
 }
 function toggleFormatMenu() {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
   formatMenuOpen.value = !formatMenuOpen.value
   modeMenuOpen.value = false
   modelMenuOpen.value = false
   skillPanelOpen.value = false
 }
 function toggleSkillPanel() {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
   skillPanelOpen.value = !skillPanelOpen.value
   modeMenuOpen.value = false
   modelMenuOpen.value = false
@@ -406,7 +406,7 @@ function closeOfficePopovers() {
   skillPanelOpen.value = false
 }
 function collapseOfficePopovers() {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
 }
 function closeOfficePopoversOnOutside(event: PointerEvent) {
   const target = event.target as HTMLElement | null
@@ -763,7 +763,7 @@ function applyRouteIntent() {
 
 onMounted(async () => {
   studio.setMode('office')
-  document.addEventListener('xinyue:close-popovers', closeOfficePopovers)
+  document.addEventListener('daosheng:close-popovers', closeOfficePopovers)
   document.addEventListener('pointerdown', closeOfficePopoversOnOutside)
   document.addEventListener('keydown', closeOfficePopoversOnEscape)
   void nextTick(resizeTaskInput)
@@ -786,7 +786,7 @@ onMounted(async () => {
 })
 onUnmounted(() => {
   speech.stop()
-  document.removeEventListener('xinyue:close-popovers', closeOfficePopovers)
+  document.removeEventListener('daosheng:close-popovers', closeOfficePopovers)
   document.removeEventListener('pointerdown', closeOfficePopoversOnOutside)
   document.removeEventListener('keydown', closeOfficePopoversOnEscape)
 })

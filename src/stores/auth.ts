@@ -10,11 +10,20 @@ export interface AuthSession {
   signedInAt: number
 }
 
-const STORAGE_KEY = 'xinyue:auth-session'
+const STORAGE_KEY = 'daosheng:auth-session'
+/** 历史品牌存储键：升级后无感迁移，避免已登录用户被强制登出。 */
+const LEGACY_STORAGE_KEY = 'xinyue:auth-session'
 
 function readSession(): AuthSession | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
+    let raw = window.localStorage.getItem(STORAGE_KEY)
+    if (raw === null) {
+      raw = window.localStorage.getItem(LEGACY_STORAGE_KEY)
+      if (raw !== null) {
+        window.localStorage.setItem(STORAGE_KEY, raw)
+        window.localStorage.removeItem(LEGACY_STORAGE_KEY)
+      }
+    }
     if (!raw) return null
     const parsed = JSON.parse(raw) as Partial<AuthSession>
     if (!parsed.provider || !parsed.signedInAt) return null
@@ -41,7 +50,7 @@ export const useAuthStore = defineStore('auth', {
       if (!state.session) return ''
       if (state.session.displayName) return state.session.displayName
       if (state.session.username) return state.session.username
-      if (state.session.email && !state.session.email.endsWith('@auth.xinyue.local')) return state.session.email.split('@')[0] || '用户'
+      if (state.session.email && !state.session.email.endsWith('@auth.daosheng.local')) return state.session.email.split('@')[0] || '用户'
       return '社区用户'
     },
     initials(): string {

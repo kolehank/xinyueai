@@ -1,4 +1,4 @@
-<h1 align="center">Xinyue AI</h1>
+<h1 align="center">DaoSheng AI</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-1.2.0-blue" alt="version" />
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/xinyue-chat.png" alt="Xinyue AI 对话工作区" width="86%" />
+  <img src="docs/images/xinyue-chat.png" alt="DaoSheng AI 对话工作区" width="86%" />
 </p>
 
 **亮点一览**

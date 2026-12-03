@@ -1,6 +1,6 @@
 # 贡献指南
 
-本文说明如何为 Xinyue AI 提交改动。本地环境与完整命令见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+本文说明如何为 DaoSheng AI 提交改动。本地环境与完整命令见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
 
 欢迎缺陷修复、文档、界面改进、Provider 适配、测试，以及可维护性改进。
 

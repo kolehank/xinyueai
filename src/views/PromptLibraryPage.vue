@@ -159,7 +159,7 @@ let searchTimer = 0
 useEscapeClose(() => { selected.value = null }, { enabled: () => Boolean(selected.value) })
 
 function typeMeta(type: PromptType) { return promptTypes.find((item) => item.value === type) || promptTypes[0] }
-function cacheKey(type: PromptType) { return `xinyue:prompt-library:${type.toLowerCase()}:v3` }
+function cacheKey(type: PromptType) { return `daosheng:prompt-library:${type.toLowerCase()}:v3` }
 function readCache(type: PromptType): PromptResponse | null {
   try {
     const entry = JSON.parse(sessionStorage.getItem(cacheKey(type)) || 'null') as { savedAt: number; data: PromptResponse } | null

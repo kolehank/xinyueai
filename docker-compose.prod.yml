@@ -80,6 +80,10 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # redis setpriv entrypoint needs SETUID/SETGID to drop from root to redis.
+    cap_add:
+      - SETUID
+      - SETGID
     logging: *default-logging
     deploy:
       resources:

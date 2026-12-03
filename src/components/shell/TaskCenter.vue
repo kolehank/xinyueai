@@ -143,12 +143,12 @@ onMounted(() => {
   timer = window.setInterval(() => { if (open.value || activeCount.value) void load() }, 5000)
   document.addEventListener('pointerdown', closeOnOutside)
   document.addEventListener('keydown', closeOnEscape)
-  document.addEventListener('xinyue:close-popovers', close)
+  document.addEventListener('daosheng:close-popovers', close)
 })
 onBeforeUnmount(() => {
   if (timer) window.clearInterval(timer)
   document.removeEventListener('pointerdown', closeOnOutside)
   document.removeEventListener('keydown', closeOnEscape)
-  document.removeEventListener('xinyue:close-popovers', close)
+  document.removeEventListener('daosheng:close-popovers', close)
 })
 </script>

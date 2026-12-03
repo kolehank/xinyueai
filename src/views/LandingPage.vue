@@ -248,7 +248,7 @@ const defaultFaqs = [
 ]
 
 const catalog = useCatalogStore()
-const siteName = computed(() => catalog.settings.siteName || 'DS AI')
+const siteName = computed(() => catalog.settings.siteName || 'DaoSheng AI')
 // 浏览器样机地址栏展示当前真实域名（无 Vite 代理改写），避免上线后露出假占位域名
 const siteHost = typeof window !== 'undefined' ? window.location.host : 'localhost:5173'
 const fallbackLanding = computed<LandingContent>(() => ({

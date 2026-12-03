@@ -1,4 +1,4 @@
-# Xinyue AI 部署与运维指南
+# DaoSheng AI 部署与运维指南
 
 本文只写可以直接执行的部署和运维步骤。产品功能以当前版本代码和数据库迁移为准。
 
@@ -95,7 +95,7 @@ docker compose --env-file .env.production -f docker-compose.prod.yml up -d --bui
 `WEB_ORIGIN` 必须与浏览器实际访问的 Origin 完全一致，否则登录 Cookie 和跨域请求会失败。`PUBLIC_BASE_URL` 是支付 Webhook 对外地址；前后端同域时与首个 `WEB_ORIGIN` 保持一致。内置 Docker 拓扑只有一层 Nginx，因此 `TRUST_PROXY=1`；手工部署时必须按真实代理跳数或代理 IP/CIDR 配置，不能使用 `true` 信任任意转发头。外层 TLS 代理必须覆盖 `X-Forwarded-Proto`。
 
 安全防护约定：
-- 带 Cookie 的写请求强制校验请求 Origin 必须在 `WEB_ORIGIN` 白名单内；单纯伪造 `X-Xinyue-Request` 请求头无法绕过外站防护。
+- 带 Cookie 的写请求强制校验请求 Origin 必须在 `WEB_ORIGIN` 白名单内；单纯伪造 `X-Daosheng-Request` 请求头无法绕过外站防护。
 - 团队导出仅限团队所有者或管理员执行；导出的内容严格限定为团队项目和团队共享资源，成员个人未绑项目的私有对话和非团队生成任务不随团队导出。
 - 公开灵感媒体由只读公开接口分发，严格校验灵感公开状态和资源归属；禁止未授权直接访问后台私有存储。
 
@@ -153,7 +153,7 @@ S3_SECRET_ACCESS_KEY=你的访问密钥
 S3_FORCE_PATH_STYLE=false
 ```
 
-AWS S3 可留空 `S3_ENDPOINT` 并填写真实 Region；部分自建兼容服务需要 `S3_FORCE_PATH_STYLE=true`。Bucket 应使用私有访问策略，文件必须通过 Xinyue API 的登录和资源权限检查下载，不能直接公开整个 Bucket。
+AWS S3 可留空 `S3_ENDPOINT` 并填写真实 Region；部分自建兼容服务需要 `S3_FORCE_PATH_STYLE=true`。Bucket 应使用私有访问策略，文件必须通过 DaoSheng API 的登录和资源权限检查下载，不能直接公开整个 Bucket。
 
 每条 `Asset` 都记录写入时的 `storageDriver`、`storageBucket` 和 SHA-256 校验和。迁移前已有记录会自动标记为 `local`，新上传文件使用当前活动驱动。
 
@@ -172,7 +172,7 @@ AWS S3 可留空 `S3_ENDPOINT` 并填写真实 Region；部分自建兼容服务
 - 不要绕过管理端迁移流程手工复制后直接删除源文件。
 - S3/R2 的版本控制、生命周期、跨区域复制和备份由对象存储侧配置，数据库备份不能代替对象备份。
 
-管理端可以应用 Xinyue 自带的安全生命周期规则：清理未完成的分片上传，并在 Bucket 已启用版本控制时清理历史版本。它不会删除仍在使用的资产对象。保留天数由 `S3_ABORT_INCOMPLETE_UPLOAD_DAYS` 和 `S3_NONCURRENT_EXPIRATION_DAYS` 控制；其他非 Xinyue 生命周期规则会原样保留。
+管理端可以应用 DaoSheng 自带的安全生命周期规则：清理未完成的分片上传，并在 Bucket 已启用版本控制时清理历史版本。它不会删除仍在使用的资产对象。保留天数由 `S3_ABORT_INCOMPLETE_UPLOAD_DAYS` 和 `S3_NONCURRENT_EXPIRATION_DAYS` 控制；其他非 DaoSheng 生命周期规则会原样保留。
 
 ### 3.2 可选热点服务
 

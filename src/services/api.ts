@@ -45,7 +45,7 @@ function createTimeoutSignal(signal: AbortSignal | null | undefined, timeoutMs?:
 }
 
 function emitLifecycle(detail: ApiLifecycleDetail) {
-  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent<ApiLifecycleDetail>('xinyue:api-lifecycle', { detail }))
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent<ApiLifecycleDetail>('daosheng:api-lifecycle', { detail }))
 }
 
 export function apiUrl(path: string) {
@@ -65,7 +65,7 @@ export async function api<T>(path: string, init: ApiRequestInit = {}): Promise<T
     const response = await fetch(apiUrl(path), {
       ...requestInit,
       credentials: 'include',
-      headers: { ...(hasJsonBody ? { 'Content-Type': 'application/json' } : {}), ...(mutation ? { 'X-Xinyue-Request': '1' } : {}), ...init.headers },
+      headers: { ...(hasJsonBody ? { 'Content-Type': 'application/json' } : {}), ...(mutation ? { 'X-Daosheng-Request': '1' } : {}), ...init.headers },
       ...(requestSignal.signal ? { signal: requestSignal.signal } : {}),
     })
     if (!response.ok) {

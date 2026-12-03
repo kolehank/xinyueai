@@ -265,14 +265,14 @@ const jxBannerFallbackGradients = [
 ]
 const jxBannerFallbackStyle = computed(() => ({ background: jxBannerFallbackGradients[qianwenBannerIndex.value % jxBannerFallbackGradients.length] }))
 // 季星风游客促销浮卡（关闭后不再弹出）
-const jxPromoDismissed = ref(window.localStorage.getItem('xinyue:jx-promo-dismissed') === '1')
+const jxPromoDismissed = ref(window.localStorage.getItem('daosheng:jx-promo-dismissed') === '1')
 function dismissJxPromo() {
   jxPromoDismissed.value = true
-  window.localStorage.setItem('xinyue:jx-promo-dismissed', '1')
+  window.localStorage.setItem('daosheng:jx-promo-dismissed', '1')
 }
 const activeChatMode = ref('快速')
 const activeChatResponseMode = computed<'fast' | 'expert'>(() => ['专家', '进阶', '思考研究'].includes(activeChatMode.value) ? 'expert' : 'fast')
-const webSearchPreferenceKey = 'xinyue:chat:web-search'
+const webSearchPreferenceKey = 'daosheng:chat:web-search'
 const webSearchEnabled = ref(window.localStorage.getItem(webSearchPreferenceKey) === 'true')
 const pendingRecommendationSource = ref<{ prompt: string; source: WebSearchSource } | null>(null)
 const draft = ref('')
@@ -732,7 +732,7 @@ async function syncTransferredPrompt() {
 }
 
 onMounted(async () => {
-  document.addEventListener('xinyue:close-popovers', closeWorkspacePopovers)
+  document.addEventListener('daosheng:close-popovers', closeWorkspacePopovers)
   await syncTransferredPrompt()
   const inspirationLoad = activeMode.value === 'images' ? Promise.all([loadInspirations('IMAGE'), loadImageTools()]) : activeMode.value === 'videos' ? Promise.all([loadInspirations('VIDEO'), loadImageTools()]) : activeMode.value === 'commerce' ? loadInspirations('COMMERCE') : Promise.resolve()
   await Promise.all([catalog.load(), inspirationLoad, loadModelCatalog({ applyDefaults: true, force: true }), auth.isAuthenticated ? loadAssistants() : Promise.resolve()])
@@ -751,14 +751,14 @@ onMounted(async () => {
   window.addEventListener('scroll', positionCreationMorePanel, true)
   window.addEventListener('resize', resizeGenerationInput)
   window.addEventListener('focus', refreshModelCatalogOnFocus)
-  document.addEventListener('xinyue:model-catalog-changed', refreshModelCatalog)
+  document.addEventListener('daosheng:model-catalog-changed', refreshModelCatalog)
   document.addEventListener('pointerdown', closeCreationMenuOnOutside)
   qianwenBannerTimer = window.setInterval(() => {
     if ((chatUiPreset.value === 'qianwen' || isJixingSkin.value) && !hasChatThread.value && qianwenBanners.value.length > 1) qianwenBannerIndex.value = (qianwenBannerIndex.value + 1) % qianwenBanners.value.length
   }, 5000)
 })
 onUnmounted(() => {
-  document.removeEventListener('xinyue:close-popovers', closeWorkspacePopovers)
+  document.removeEventListener('daosheng:close-popovers', closeWorkspacePopovers)
   speech.stop()
   window.removeEventListener('resize', syncInspirationNavigation)
   window.removeEventListener('resize', positionCreationMenu)
@@ -767,7 +767,7 @@ onUnmounted(() => {
   window.removeEventListener('scroll', positionCreationMorePanel, true)
   window.removeEventListener('resize', resizeGenerationInput)
   window.removeEventListener('focus', refreshModelCatalogOnFocus)
-  document.removeEventListener('xinyue:model-catalog-changed', refreshModelCatalog)
+  document.removeEventListener('daosheng:model-catalog-changed', refreshModelCatalog)
   document.removeEventListener('pointerdown', closeCreationMenuOnOutside)
   window.clearInterval(qianwenBannerTimer)
 })
@@ -784,7 +784,7 @@ function closeWorkspacePopovers() {
 }
 function collapseWorkspacePopovers() {
   closeWorkspacePopovers()
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
 }
 
 async function loadImageTools() {
@@ -874,7 +874,7 @@ async function toggleCreationMenu(menu: NonNullable<typeof creationMenu.value>, 
   const anchor = event.currentTarget as HTMLElement
   const anchorRect = anchor.getBoundingClientRect()
   const openedFromMore = Boolean(anchor.closest('.creation-more-panel'))
-  if (!openedFromMore) document.dispatchEvent(new Event('xinyue:close-popovers'))
+  if (!openedFromMore) document.dispatchEvent(new Event('daosheng:close-popovers'))
   creationOptionsOpen.value = openedFromMore
   creationMenu.value = menu
   creationMenuAnchor.value = anchor
@@ -885,7 +885,7 @@ async function toggleCreationMenu(menu: NonNullable<typeof creationMenu.value>, 
 }
 function toggleMoreOptions() {
   const shouldOpen = !creationOptionsOpen.value
-  if (shouldOpen) document.dispatchEvent(new Event('xinyue:close-popovers'))
+  if (shouldOpen) document.dispatchEvent(new Event('daosheng:close-popovers'))
   creationOptionsOpen.value = shouldOpen
   if (shouldOpen) creationPluginOpen.value = false
   if (shouldOpen) { creationMorePanelStyle.value = { visibility: 'hidden' }; void nextTick(positionCreationMorePanel) }

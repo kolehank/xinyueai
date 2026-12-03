@@ -202,7 +202,7 @@ export class ImageGenerationRunner implements GenerationRunner {
     for (const reference of references) form.append('input', new Blob([new Uint8Array(reference.file)], { type: reference.mimeType }), reference.name)
     if (imageOptions.maskAssetId) { const mask = await this.assets.readForUser(task.userId, imageOptions.maskAssetId); form.append('mask', new Blob([new Uint8Array(mask.file)], { type: mask.mimeType }), mask.name) }
     let response: Response
-    try { response = await this.providerFetch(resolved, `${resolved.baseUrl}/process`, { method: 'POST', headers: { ...this.providers.buildRequestHeaders(resolved, 'openai', undefined), 'X-Xinyue-Task-Id': task.id }, body: form, signal: AbortSignal.timeout(resolved.timeoutMs) }) }
+    try { response = await this.providerFetch(resolved, `${resolved.baseUrl}/process`, { method: 'POST', headers: { ...this.providers.buildRequestHeaders(resolved, 'openai', undefined), 'X-Daosheng-Task-Id': task.id }, body: form, signal: AbortSignal.timeout(resolved.timeoutMs) }) }
     catch (error) { throw new ImageProviderError(`本地 Worker 连接失败：${error instanceof Error ? error.message : '网络错误'}`, 503) }
     const contentType = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase() || ''
     const declaredSize = Number(response.headers.get('content-length') || 0)

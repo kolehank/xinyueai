@@ -1,6 +1,6 @@
-# Xinyue AI 开源依赖、参考项目与内容来源
+# DaoSheng AI 开源依赖、参考项目与内容来源
 
-本文记录 Xinyue AI 使用了哪些开源软件，参考了哪些产品，以及提示词、技能、媒体等内容来自哪里、边界在哪里。系统架构与运行链路见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+本文记录 DaoSheng AI 使用了哪些开源软件，参考了哪些产品，以及提示词、技能、媒体等内容来自哪里、边界在哪里。系统架构与运行链路见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 信息依据仓库中的 `package.json`、锁文件、Dockerfile、Compose 与 Worker 配置整理。某项能力如果需要管理员配置、可选 Compose profile 或外部服务，会明确标记，不把可选能力描述为默认可用。
 
@@ -12,7 +12,7 @@
 
 | 类型 | 含义 |
 | --- | --- |
-| 直接使用 | 代码、包、容器或 Worker 是 Xinyue AI 构建或运行链路的一部分 |
+| 直接使用 | 代码、包、容器或 Worker 是 DaoSheng AI 构建或运行链路的一部分 |
 | 移植/改造 | 仓库中存在基于上游源码改造的文件，必须保留上游版权和许可证 |
 | 可选集成 | 仓库提供接口或 Compose profile，默认可能不启用 |
 | 产品/UI 参考 | 参考信息架构、页面布局、交互或部署思路，不代表复制源码 |
@@ -37,17 +37,17 @@
 
 ## 3. 直接采用或明确参考的项目
 
-| 项目 | 关系 | 许可证 | 在 Xinyue AI 中的作用 |
+| 项目 | 关系 | 许可证 | 在 DaoSheng AI 中的作用 |
 | --- | --- | --- | --- |
 | [Art Design Pro](https://github.com/Daymychen/art-design-pro) | 直接采用并二次开发 | MIT | 管理后台的基础工程、布局、菜单和通用组件体系 |
 | [Vue Flow](https://github.com/bcakmakoglu/vue-flow) | 直接依赖 | MIT | 无限画布的节点、边、缩放、控制器、小地图和节点尺寸调整 |
 | [Lobe Icons](https://github.com/lobehub/lobe-icons) | SVG 品牌图标素材来源 | MIT；Copyright (c) 2023 LobeHub | `public/assets/model-logos/` 的模型厂商 Logo 集合；代码许可不替代各品牌的商标规范 |
-| [Bloub](https://github.com/jeremy-prt/bloub) | 头像引擎移植并改造 | MIT；Copyright (c) 2026 Jérémy Perret | `src/assistant-avatar/` 的形变身体、眼睛、视线、表情、状态循环和 Vue 渲染基础；Xinyue 在其上适配聊天 idle/thinking/responding 状态 |
+| [Bloub](https://github.com/jeremy-prt/bloub) | 头像引擎移植并改造 | MIT；Copyright (c) 2026 Jérémy Perret | `src/assistant-avatar/` 的形变身体、眼睛、视线、表情、状态循环和 Vue 渲染基础；DaoSheng 在其上适配聊天 idle/thinking/responding 状态 |
 | [VOZEB-PRO](https://github.com/csyqlz/VOZEB-PRO) | 产品、业务流程与 Canvas 参考；未标记直接移植源码 | BUSL-1.1，商业使用受限 | 参考统一创作 Agent、Canvas、持久任务、素材、作品、商业后台和一键部署的产品组织；不得在没有商业授权时复制其受限源码用于商业部署 |
 | [VOZEB Canvas 示例](https://www.vozeb.com/canvas/canvas-jssun6C-YNPnWFTCla7sy) | 指定 UI/交互参考页 | 在线产品页面，代码许可证不适用 | 作为画布编辑器、节点组织和任务回填的视觉参考；2026-09-17 未登录访问会跳转登录页，本文不声称已读取其私有画布内容 |
 | [LobeHub](https://github.com/lobehub/lobehub) | Agent 产品/UI 与 Skills 生态参考；Skills 市场为可选外部发现源 | 当前仓库入口/API 直接访问返回 404，许可证未核验 | 参考 Agent/Skill 市场、团队式 Agent 组织和工具入口；Backend 可只读发现 LobeHub Skills，安装具体 Skill 前逐项核验许可证 |
 | [Aivory](https://github.com/hjxwz123/Aivory) | 产品与架构参考，未声明直接复制源码 | Apache-2.0（按仓库 `LICENSE`） | 参考自托管 AI 工作台、Provider/模型管理、工具与知识能力、管理后台、首次初始化和 Docker 部署的产品组织方式 |
-| [OpenTu](https://github.com/ljquan/opentu) | 产品与 Canvas 交互参考，未复制源码 | MIT | 参考以画布为核心的 AI 工作区、生成节点、素材/任务复用、工具窗和办公输出组织；内置技能的选题与分类（流程图、思维导图、信息图、宫格图、条漫等）参考其 Skill 选择器的组织方式，技能提示词与实现均为 Xinyue 自写 |
+| [OpenTu](https://github.com/ljquan/opentu) | 产品与 Canvas 交互参考，未复制源码 | MIT | 参考以画布为核心的 AI 工作区、生成节点、素材/任务复用、工具窗和办公输出组织；内置技能的选题与分类（流程图、思维导图、信息图、宫格图、条漫等）参考其 Skill 选择器的组织方式，技能提示词与实现均为 DaoSheng 自写 |
 | [Infinite Canvas](https://github.com/basketikun/infinite-canvas) | 画布交互参考，未复制源码 | MIT | 参考无限画布操作方式；实际画布引擎是 Vue Flow |
 | [DailyHotApi](https://github.com/imsyy/DailyHotApi) | 可选容器集成 | 以上游仓库为准 | 为首页推荐提供多站热点聚合；不代替模型联网搜索 |
 | [rembg](https://github.com/danielgatis/rembg) | 可选 Worker 直接依赖 | MIT | 本地图片背景移除 |
@@ -58,11 +58,11 @@
 
 ### Aivory 参考边界
 
-Aivory 是一个自托管 AI 聊天平台，公开能力包括多模型 Provider、工具调用、RAG、Deep Research、工作区、额度与管理后台。Xinyue AI 曾参考其产品和部署组织思路，但当前项目使用 Vue/NestJS/Prisma/BullMQ 技术栈，Aivory 使用 React/Go，并非同一套实现。除非未来实际引入其代码，否则应始终将其标为“参考项目”，不能写成 Xinyue AI 的运行依赖。
+Aivory 是一个自托管 AI 聊天平台，公开能力包括多模型 Provider、工具调用、RAG、Deep Research、工作区、额度与管理后台。DaoSheng AI 曾参考其产品和部署组织思路，但当前项目使用 Vue/NestJS/Prisma/BullMQ 技术栈，Aivory 使用 React/Go，并非同一套实现。除非未来实际引入其代码，否则应始终将其标为“参考项目”，不能写成 DaoSheng AI 的运行依赖。
 
 ### VOZEB-PRO 与 Canvas 参考边界
 
-VOZEB-PRO 公开说明的能力包括统一创作 Agent、图片/视频/音频、Canvas、短剧、作品广场、持久 Worker、模型路由和商业后台，与 Xinyue 的部分产品域存在可比较关系。Xinyue 当前实现仍以本仓库的 Vue 3、NestJS、Prisma、BullMQ、Vue Flow 和独立数据模型为准。VOZEB-PRO 的 BUSL-1.1 明确限制企业生产、商业项目、SaaS、私有化交付和转售；因此本文只记录产品/流程参考，不把它列为开源依赖，也不授予任何复制其源码的权利。
+VOZEB-PRO 公开说明的能力包括统一创作 Agent、图片/视频/音频、Canvas、短剧、作品广场、持久 Worker、模型路由和商业后台，与 DaoSheng 的部分产品域存在可比较关系。DaoSheng 当前实现仍以本仓库的 Vue 3、NestJS、Prisma、BullMQ、Vue Flow 和独立数据模型为准。VOZEB-PRO 的 BUSL-1.1 明确限制企业生产、商业项目、SaaS、私有化交付和转售；因此本文只记录产品/流程参考，不把它列为开源依赖，也不授予任何复制其源码的权利。
 
 用户指定的 VOZEB Canvas URL 作为单独的 UI 参考链接保留。核对时该页面会重定向到 `https://www.vozeb.com/login`，所以只能确认它属于 VOZEB Canvas 入口，不能根据未登录页面推断具体节点、数据或私有交互。
 
@@ -70,11 +70,11 @@ VOZEB-PRO 公开说明的能力包括统一创作 Agent、图片/视频/音频�
 
 LobeHub 官网将产品描述为 Agent 团队的组织、调度和报告空间。用户指定的 GitHub 地址在 GitHub 组织仓库列表中可见，但 2026-09-17 对仓库页面、Git clone 和 Repository API 的直接访问均返回 404，许可证无法可靠核验。因此 LobeHub 只作为产品/UI 参考记录，不能据此复制仓库代码。
 
-Xinyue 代码中另有一条独立、可验证的实际集成：`server/src/plugins/external-market.service.ts` 会读取 `lobehub.com/zh/skills` 作为外部 Skill 发现源。发现不等于授权，具体 Skill 始终以 `unreviewed` 风险进入审核流程。
+DaoSheng 代码中另有一条独立、可验证的实际集成：`server/src/plugins/external-market.service.ts` 会读取 `lobehub.com/zh/skills` 作为外部 Skill 发现源。发现不等于授权，具体 Skill 始终以 `unreviewed` 风险进入审核流程。
 
 ### Bloub 移植边界
 
-`src/assistant-avatar/BloubBot.vue` 与 `gaze.ts` 已明确注明移植自 Bloub，目录内的 engine、shape、profiles、expressions、states、cycles、face、gaze 等共同组成改造后的头像引擎。Bloub 使用 MIT License，版权属于 Jérémy Perret；完整 MIT 声明已加入根目录 `THIRD_PARTY_NOTICES.md`。Bloub 上游同时说明其视觉行为重现了 x.ai 机器人头像，MIT 只覆盖代码，不覆盖 x.ai/Grok 的设计和商标，Xinyue 对外发布时应继续使用自有名称、配色和品牌表述。
+`src/assistant-avatar/BloubBot.vue` 与 `gaze.ts` 已明确注明移植自 Bloub，目录内的 engine、shape、profiles、expressions、states、cycles、face、gaze 等共同组成改造后的头像引擎。Bloub 使用 MIT License，版权属于 Jérémy Perret；完整 MIT 声明已加入根目录 `THIRD_PARTY_NOTICES.md`。Bloub 上游同时说明其视觉行为重现了 x.ai 机器人头像，MIT 只覆盖代码，不覆盖 x.ai/Grok 的设计和商标，DaoSheng 对外发布时应继续使用自有名称、配色和品牌表述。
 
 ## 4. 用户端直接依赖
 
@@ -173,12 +173,12 @@ Xinyue 代码中另有一条独立、可验证的实际集成：`server/src/plug
 
 ## 9. Prompt 与外部内容来源
 
-提示词库包含 Xinyue 内置快照、站内公开作品和可选外部同步来源。代码将外部来源标记为 `unverified`，默认不联网同步；管理员或部署者确认授权后才能启用。
+提示词库包含 DaoSheng 内置快照、站内公开作品和可选外部同步来源。代码将外部来源标记为 `unverified`，默认不联网同步；管理员或部署者确认授权后才能启用。
 
 | 来源 | 类型 | 地址 | 默认策略 |
 | --- | --- | --- | --- |
-| Xinyue AI 内置提示词 | 图片/视频 | 仓库 `server/prompt-library-data` | 默认可用 |
-| Xinyue AI 公开作品 | 图片/视频 | 站内已审核公开作品 | 默认可用 |
+| DaoSheng AI 内置提示词 | 图片/视频 | 仓库 `server/prompt-library-data` | 默认可用 |
+| DaoSheng AI 公开作品 | 图片/视频 | 站内已审核公开作品 | 默认可用 |
 | yukkcat/image-prompts | 图片数据聚合 | https://github.com/yukkcat/image-prompts | 作为若干图片来源的标准化分发地址；各条内容仍按原始来源核验 |
 | UPMA / awesome-gpt-image-2 | 图片 | https://github.com/freestylefly/awesome-gpt-image-2 | 外部，授权未核验，默认关闭同步 |
 | YouMind Image Prompts | 图片 | https://youmind.com/zh-CN/prompts/image | 外部，授权未核验，默认关闭同步 |
@@ -208,7 +208,7 @@ Provider 密钥只应存放于服务端加密字段或部署环境中。使用�
 
 ### 10.1 Provider 与模型协议
 
-| 外部项目/服务 | 关系 | Xinyue 中的实现 |
+| 外部项目/服务 | 关系 | DaoSheng 中的实现 |
 | --- | --- | --- |
 | OpenAI / OpenAI Compatible | API 协议兼容 | Chat/Image 兼容请求、流式响应、原生搜索和模型发现 |
 | Anthropic Claude | API 协议兼容 | Anthropic Header、消息格式、流式事件与工具调用适配 |
@@ -264,14 +264,14 @@ Provider 密钥只应存放于服务端加密字段或部署环境中。使用�
 
 ### 11.1 用户指定并确认的产品参考
 
-| 产品/页面 | 参考范围 | Xinyue 的独立实现 |
+| 产品/页面 | 参考范围 | DaoSheng 的独立实现 |
 | --- | --- | --- |
 | [VOZEB-PRO](https://github.com/csyqlz/VOZEB-PRO) | 统一创作入口、Canvas、持续任务、素材与作品、商业后台、安装向导 | Vue 用户端 + NestJS 模块化 Backend + BullMQ Generation/Agent/Export 队列；不采用其 Next.js 全栈实现 |
 | [VOZEB Canvas 示例](https://www.vozeb.com/canvas/canvas-jssun6C-YNPnWFTCla7sy) | 画布页面层级、节点式创作和结果回填的视觉方向 | `CanvasEditorPage.vue` + Vue Flow + `CanvasDocument` + Generation SSE；私有示例内容未被抓取或内置 |
-| [LobeHub](https://github.com/lobehub/lobehub) / [官网](https://lobehub.com/) | Agent 团队、Skill 生态、助手/工具入口、工作空间组织 | Assistant/Plugin/Tool/KnowledgeBase/AgentTask 数据模型与 Xinyue 自有管理页面；外部 Skills 只作发现源 |
+| [LobeHub](https://github.com/lobehub/lobehub) / [官网](https://lobehub.com/) | Agent 团队、Skill 生态、助手/工具入口、工作空间组织 | Assistant/Plugin/Tool/KnowledgeBase/AgentTask 数据模型与 DaoSheng 自有管理页面；外部 Skills 只作发现源 |
 | [Aivory](https://github.com/hjxwz123/Aivory) | 多模型聊天、工具链、知识库、团队空间、额度和管理后台 | Provider 路由、Tool Loop、项目/团队、TokenQuota/Ledger 和 Admin 资源体系 |
 | [OpenTu](https://github.com/ljquan/opentu) | Canvas 核心工作区、生成节点、素材/任务复用、PPT/内容工作流、Skill 选择器的分类与开箱即用组织 | Vue Flow 画布、JobOutput/Asset、办公技能、ExportJob 与内置预装技能；未采用其 React/Plait 代码 |
-| [Bloub](https://github.com/jeremy-prt/bloub) | 形变头像的状态、视线与动画引擎 | `src/assistant-avatar/` 基于 MIT 源码移植，并映射为 Xinyue 聊天状态 |
+| [Bloub](https://github.com/jeremy-prt/bloub) | 形变头像的状态、视线与动画引擎 | `src/assistant-avatar/` 基于 MIT 源码移植，并映射为 DaoSheng 聊天状态 |
 
 ### 11.2 聊天首页与消息界面参考
 
@@ -280,12 +280,12 @@ Provider 密钥只应存放于服务端加密字段或部署环境中。使用�
 | 参考产品 | 已采用的设计输入 | 没有采用/必须保持的边界 |
 | --- | --- | --- |
 | ChatGPT | 简洁对话层级、居中 Composer、消息 Markdown/代码块、附件和工具入口的通用习惯 | 未使用 OpenAI 前端源码、图标资产或官方品牌外观；`gpt` 只是内部 preset 键 |
-| 豆包 | 问候区、推荐问题、Composer 工具行、更多菜单、移动端快捷操作密度；五个内置图片工具按官方示例分类组织 | 推荐逻辑和工具执行来自 Xinyue；`public/assets/doubao-tools/` 的本地示例图需单独核验素材授权，不因代码开源自动获得商用权 |
-| Kimi | 大标题/Composer/能力胶囊三层结构、黑白灰密度、快速/进阶模式位置 | 模型路由与业务状态完全由 Xinyue 实现 |
+| 豆包 | 问候区、推荐问题、Composer 工具行、更多菜单、移动端快捷操作密度；五个内置图片工具按官方示例分类组织 | 推荐逻辑和工具执行来自 DaoSheng；`public/assets/doubao-tools/` 的本地示例图需单独核验素材授权，不因代码开源自动获得商用权 |
+| Kimi | 大标题/Composer/能力胶囊三层结构、黑白灰密度、快速/进阶模式位置 | 模型路由与业务状态完全由 DaoSheng 实现 |
 | 通义千问/Qwen | 居中问候、工具滚动轨、工作助理/图片/视频/PPT 能力入口组织 | `qianwen` 为布局 preset；Provider 模板与 UI 参考是两件事 |
 | DeepSeek | 克制的品牌蓝、推理内容层级和流式思考呈现方式 | UI 审计记录显示当时实时首页受登录墙限制；没有声明像素级复制或源码使用 |
-| xAI/Grok | 通过 Bloub 上游间接观察的形变机器人视觉行为 | MIT 只覆盖 Bloub 代码，不覆盖 xAI 视觉设计或商标；Xinyue 必须保持自有品牌表达 |
-| Xinyue `jixing`（季星） | 在上述交互规律上形成的自有导航、主题 Token、蓝白视觉、任务中心与创作工作区 | 项目自有皮肤；全站默认预设仍是 `gpt`。界面不显示其他产品的品牌名称 |
+| xAI/Grok | 通过 Bloub 上游间接观察的形变机器人视觉行为 | MIT 只覆盖 Bloub 代码，不覆盖 xAI 视觉设计或商标；DaoSheng 必须保持自有品牌表达 |
+| DaoSheng `jixing`（季星） | 在上述交互规律上形成的自有导航、主题 Token、蓝白视觉、任务中心与创作工作区 | 项目自有皮肤；全站默认预设仍是 `gpt`。界面不显示其他产品的品牌名称 |
 
 当前的令牌、皮肤与组件约定见 [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)；本文只保留仍影响实现的参考关系。
 
@@ -293,7 +293,7 @@ Provider 密钥只应存放于服务端加密字段或部署环境中。使用�
 
 | 范围 | 参考/基础 | 当前实现 |
 | --- | --- | --- |
-| 管理端基础布局 | Art Design Pro | 直接二次开发其路由壳、布局、菜单和基础组件，再加入 Xinyue 业务页面、权限资源和 API |
+| 管理端基础布局 | Art Design Pro | 直接二次开发其路由壳、布局、菜单和基础组件，再加入 DaoSheng 业务页面、权限资源和 API |
 | 表格/表单/弹窗 | Element Plus 与 Art Design Pro 组件范式 | 用户、Provider、模型、定价、任务、支付、内容、Agent、审计等页面统一交互 |
 | 无限画布引擎 | Vue Flow | 节点、边、缩放、MiniMap、Controls 和 Node Resizer |
 | Canvas 产品方向 | VOZEB Canvas、OpenTu、Infinite Canvas | 项目库、节点创建、连线、生成节点、SSE 回填、自动保存、导入导出和移动端工具栏 |
@@ -320,7 +320,7 @@ OpenAI、ChatGPT、Anthropic、Claude、Gemini、xAI、Grok、DeepSeek、Qwen、
 | 办公文件 | docx、ExcelJS、Mammoth、officegen、adm-zip |
 | 邮件登录 | Nodemailer |
 | Admin 表格、表单和图表 | Art Design Pro、Element Plus、ECharts、WangEditor |
-| 助手头像 | 基于 Bloub MIT 源码移植的 Xinyue 头像引擎 |
+| 助手头像 | 基于 Bloub MIT 源码移植的 DaoSheng 头像引擎 |
 | 图片工具 | rembg、IOPaint、Real-ESRGAN、ComfyUI 可选 Worker |
 | 热点推荐 | DailyHotApi 可选服务 |
 | 模型价格目录 | LiteLLM `model_prices_and_context_window.json` 加本地回退表 |
@@ -329,7 +329,7 @@ OpenAI、ChatGPT、Anthropic、Claude、Gemini、xAI、Grok、DeepSeek、Qwen、
 
 ### 12.1 参考输入到实际代码的落点
 
-| 参考输入 | Xinyue 源码落点 | 数据/状态落点 |
+| 参考输入 | DaoSheng 源码落点 | 数据/状态落点 |
 | --- | --- | --- |
 | 多产品 Chat UI | `src/components/chat/`、`ChatComposer.vue`、`src/styles/workspace/chat.css`、`foundation.css`、`skin-jixing.css` | `SystemSetting.chatUiPreset` 和前端 preset 状态 |
 | VOZEB/OpenTu Canvas | `src/views/CanvasEditorPage.vue`、`src/composables/canvas/`、`src/components/CanvasAgentDialog.vue`、`CanvasMediaDialog.vue`、`src/styles/canvas/shell.css`、`agent.css`、`surface.css`、`server/src/canvases/` | CanvasDocument、GenerationJob、JobOutput、Asset |
@@ -341,7 +341,7 @@ OpenAI、ChatGPT、Anthropic、Claude、Gemini、xAI、Grok、DeepSeek、Qwen、
 | LiteLLM 价格目录 | `model-discovery.service.ts`、`provider-pricing.service.ts` | ModelPreset、ModelPriceVersion、GenerationJob.pricingSnapshot |
 | 外部 Prompt 来源 | `server/src/prompt-templates/` | PromptLibrarySourceConfig、ItemOverride、缓存快照 |
 
-参考关系只说明设计输入。任务幂等、Worker fencing、SSRF、Public DTO、Reservation/Ledger、RBAC、Migration 和恢复机制均为 Xinyue 当前代码中的独立实现，不能归因于某个 UI 参考项目。
+参考关系只说明设计输入。任务幂等、Worker fencing、SSRF、Public DTO、Reservation/Ledger、RBAC、Migration 和恢复机制均为 DaoSheng 当前代码中的独立实现，不能归因于某个 UI 参考项目。
 
 ## 13. 维护和合规要求
 

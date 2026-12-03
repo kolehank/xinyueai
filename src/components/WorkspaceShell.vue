@@ -297,7 +297,7 @@
       <WelcomeOnboarding
         v-if="showOnboarding"
         :settings="settings"
-        :site-name="catalog.settings.siteName || 'DS AI'"
+        :site-name="catalog.settings.siteName || 'DaoSheng AI'"
         :save-settings="saveSettings"
         @complete="showOnboarding = false"
       />
@@ -695,7 +695,7 @@ onUnmounted(() => {
 })
 
 function openSettings(section: SettingsSection) {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
   settingsSection.value = settingsAliases[section] || section
   settingsOpen.value = true
   accountOpen.value = false
@@ -704,7 +704,7 @@ function openSettings(section: SettingsSection) {
 }
 
 function openUpgrade() {
-  document.dispatchEvent(new Event('xinyue:close-popovers'))
+  document.dispatchEvent(new Event('daosheng:close-popovers'))
   upgradeOpen.value = true
   pricingMode.value = 'personal'
   settingsOpen.value = false
@@ -1069,7 +1069,7 @@ async function saveCredential() {
     const [credentials, models] = await Promise.all([api<ApiCredential[]>('/users/me/api-credentials'), api<PrivateModel[]>('/users/me/private-models')])
     apiCredentials.value = credentials
     privateModels.value = models
-    document.dispatchEvent(new Event('xinyue:model-catalog-changed'))
+    document.dispatchEvent(new Event('daosheng:model-catalog-changed'))
   } catch (reason) { credentialError.value = reason instanceof Error ? reason.message : 'API 密钥保存失败' }
   finally { credentialSaving.value = false }
 }
@@ -1084,7 +1084,7 @@ async function deleteCredential(item: ApiCredential) {
     ])
     apiCredentials.value = credentials
     privateModels.value = models
-    document.dispatchEvent(new Event('xinyue:model-catalog-changed'))
+    document.dispatchEvent(new Event('daosheng:model-catalog-changed'))
   } catch (reason) { message.error(reason instanceof Error ? reason.message : 'API 密钥删除失败') }
 }
 
@@ -1097,7 +1097,7 @@ async function discoverCredential(item: ApiCredential) {
     apiCredentials.value = credentials
     privateModels.value = models
     message.success(`检测完成，已同步 ${imported.imported} 个模型`)
-    document.dispatchEvent(new Event('xinyue:model-catalog-changed'))
+    document.dispatchEvent(new Event('daosheng:model-catalog-changed'))
   } catch (reason) {
     const template = providerTemplates.value.find((entry) => entry.id === item.templateId)
     if (template && !template.supportsDiscovery) {
@@ -1130,7 +1130,7 @@ async function savePrivateModel() {
       await api(`/users/me/private-models/${id}/routes`, { method: 'PUT', body: JSON.stringify({ routes }) })
     } else await api('/users/me/private-models', { method: 'POST', body: JSON.stringify({ ...model, routes }) })
     privateModels.value = await api<PrivateModel[]>('/users/me/private-models')
-    document.dispatchEvent(new Event('xinyue:model-catalog-changed'))
+    document.dispatchEvent(new Event('daosheng:model-catalog-changed'))
     privateModelEditor.value = null
   } catch (reason) { privateModelError.value = reason instanceof Error ? reason.message : '私有模型保存失败' }
   finally { privateModelSaving.value = false }
@@ -1141,7 +1141,7 @@ async function deletePrivateModel(item: PrivateModel) {
   try {
     await api(`/users/me/private-models/${item.id}`, { method: 'DELETE' })
     privateModels.value = privateModels.value.filter((model) => model.id !== item.id)
-    document.dispatchEvent(new Event('xinyue:model-catalog-changed'))
+    document.dispatchEvent(new Event('daosheng:model-catalog-changed'))
   } catch (reason) { message.error(reason instanceof Error ? reason.message : '私有模型删除失败') }
 }
 
@@ -1254,7 +1254,7 @@ async function exportAccountData() {
     const url = URL.createObjectURL(blob)
     const anchor = document.createElement('a')
     anchor.href = url
-    anchor.download = completed.downloadUrl.split('/').pop() || `xinyue-export-${new Date().toISOString().slice(0, 10)}.json`
+    anchor.download = completed.downloadUrl.split('/').pop() || `daosheng-export-${new Date().toISOString().slice(0, 10)}.json`
     anchor.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 0)
     dataActionMessage.value = '账户数据已导出'

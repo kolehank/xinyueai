@@ -1,6 +1,6 @@
 # 开发指南
 
-本文面向在本地修改 Xinyue AI 源码的开发者：环境准备、目录结构、常用命令、测试与提交前验证。生产部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，系统原理见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+本文面向在本地修改 DaoSheng AI 源码的开发者：环境准备、目录结构、常用命令、测试与提交前验证。生产部署见 [DEPLOYMENT.md](DEPLOYMENT.md)，系统原理见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ## 1. 环境要求
 
@@ -49,7 +49,7 @@ src/                         用户端（Vue 3）
   components/                chat/、shell/、canvas 相关组件与通用组件
   composables/               canvas/、chat/、studio/ 组合式逻辑
   stores/                    Pinia：auth、catalog、studio
-  services/api.ts            统一 API 客户端（Cookie、超时、X-Xinyue-Request）
+  services/api.ts            统一 API 客户端（Cookie、超时、X-Daosheng-Request）
   layouts/chat-presets.ts    五套聊天皮肤的布局配置
   assistant-avatar/          形变头像引擎（移植自 Bloub，MIT）
   styles/                    tokens.css 与各域样式，见 DESIGN_SYSTEM.md
@@ -163,7 +163,7 @@ git diff --check
 
 - **数据库**：修改 `schema.prisma` 必须附带 migration；删除列前确认 `prisma generate` 与所有读写方已同步。不要用 `db push` 代替迁移。
 - **公开接口**：新 Controller 默认需要登录；确需匿名访问时标 `@Public()`，并把类名加入 `tests/unit/route-guard-coverage.test.ts` 的 `ALLOWED_PUBLIC`。
-- **写请求**：浏览器写请求必须带 `X-Xinyue-Request: 1`（`src/services/api.ts` 与管理端请求封装已处理）；脚本直接调用 API 时也要带上。
+- **写请求**：浏览器写请求必须带 `X-Daosheng-Request: 1`（`src/services/api.ts` 与管理端请求封装已处理）；脚本直接调用 API 时也要带上。
 - **出站请求**：访问用户或管理员配置的 URL 一律走 `server/src/common/outbound-http.ts` 与 `public-endpoint-policy.service.ts`，不要直接 `fetch`。
 - **公开 DTO**：返回给用户的数据走白名单映射，不要序列化渠道、成本、租约或预留等内部字段。
 - **环境变量**：新增变量同时更新 `server/.env.example` 与 `.env.production.example`，不要提交真实值。

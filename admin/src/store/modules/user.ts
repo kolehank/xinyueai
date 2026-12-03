@@ -144,7 +144,7 @@ export const useUserStore = defineStore(
       void fetch('/v1/auth/logout', {
         method: 'POST',
         credentials: 'include',
-        headers: { 'X-Xinyue-Request': '1' }
+        headers: { 'X-Daosheng-Request': '1' }
       }).catch(() => undefined)
       // 保存当前用户 ID，用于下次登录时判断是否为同一用户
       const currentUserId = info.value.userId

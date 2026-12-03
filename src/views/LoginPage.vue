@@ -205,7 +205,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const catalog = useCatalogStore()
 const { locale, t } = useI18n()
-const siteName = computed(() => catalog.settings.siteName || 'DS AI')
+const siteName = computed(() => catalog.settings.siteName || 'DaoSheng AI')
 
 const mode = ref<LoginMode>('password')
 const isRegister = ref(route.query.register === '1')

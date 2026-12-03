@@ -47,7 +47,7 @@ function downloadCode() {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = `xinyue-artifact.${extension}`
+  anchor.download = `daosheng-artifact.${extension}`
   anchor.click()
   URL.revokeObjectURL(url)
 }

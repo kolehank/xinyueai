@@ -30,10 +30,10 @@ async function load() {
   finally { loading.value = false; if (open.value) void nextTick(position) }
 }
 function selectAssistant(id: string) { emit('update:assistantId', id); close() } function selectSkill(id: string) { emit('update:skillId', id); close() }
-function toggle() { if (open.value) return close(); document.dispatchEvent(new Event('xinyue:close-popovers')); open.value = true; void load(); void nextTick(() => { position(); requestAnimationFrame(position) }) }
+function toggle() { if (open.value) return close(); document.dispatchEvent(new Event('daosheng:close-popovers')); open.value = true; void load(); void nextTick(() => { position(); requestAnimationFrame(position) }) }
 function position() { if (!trigger.value || !popover.value) return; const anchor = trigger.value.getBoundingClientRect(); const menu = popover.value.getBoundingClientRect(); const left = Math.min(window.innerWidth - menu.width - 12, Math.max(12, anchor.left)); const openBelow = window.innerHeight - anchor.bottom >= Math.min(menu.height, 420); const top = openBelow ? Math.min(anchor.bottom + 8, Math.max(12, window.innerHeight - menu.height - 12)) : Math.max(12, anchor.top - menu.height - 8); popoverStyle.value = { left: `${left}px`, top: `${top}px`, visibility: 'visible' } }
 function close() { open.value = false; popoverStyle.value = { visibility: 'hidden' } } function outside(event: PointerEvent) { const target = event.target as Node; if (!trigger.value?.contains(target) && !popover.value?.contains(target)) close() }
-onMounted(() => { void load(); document.addEventListener('xinyue:close-popovers', close); document.addEventListener('pointerdown', outside); window.addEventListener('resize', position); window.addEventListener('scroll', position, true) })
+onMounted(() => { void load(); document.addEventListener('daosheng:close-popovers', close); document.addEventListener('pointerdown', outside); window.addEventListener('resize', position); window.addEventListener('scroll', position, true) })
 watch(() => auth.isAuthenticated, () => { void load() })
-onUnmounted(() => { document.removeEventListener('xinyue:close-popovers', close); document.removeEventListener('pointerdown', outside); window.removeEventListener('resize', position); window.removeEventListener('scroll', position, true) })
+onUnmounted(() => { document.removeEventListener('daosheng:close-popovers', close); document.removeEventListener('pointerdown', outside); window.removeEventListener('resize', position); window.removeEventListener('scroll', position, true) })
 </script>

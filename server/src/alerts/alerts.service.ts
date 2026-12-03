@@ -129,7 +129,7 @@ export class AlertsService implements OnModuleInit {
       const signature = secret ? createHmac('sha256', secret).update(payload).digest('hex') : ''
       try {
         const url = await this.endpointPolicy.assertPublicHttpUrl(rule.webhookUrl)
-        await fetchPublicNoRedirect(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(signature ? { 'X-Xinyue-Alert-Signature': signature } : {}) }, body: payload, signal: AbortSignal.timeout(10_000) })
+        await fetchPublicNoRedirect(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(signature ? { 'X-Daosheng-Alert-Signature': signature } : {}) }, body: payload, signal: AbortSignal.timeout(10_000) })
       } catch { /* Alert delivery must not interrupt rule evaluation. */ }
     }
   }

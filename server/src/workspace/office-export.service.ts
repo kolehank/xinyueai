@@ -199,7 +199,7 @@ export class OfficeExportService {
       return this.publicAsset(existing)
     }
     const title = safeBaseName(conversation.title.replace(/^[^·]+·\s*/, ''))
-    const brandName = (await this.prisma.systemSetting.findUnique({ where: { id: 'global' } }))?.siteName || 'DS AI'
+    const brandName = (await this.prisma.systemSetting.findUnique({ where: { id: 'global' } }))?.siteName || 'DaoSheng AI'
     const bytes = await this.render(format, title, content, brandName)
     this.assertOfficeFile(format, bytes)
     const name = `${title}.${format}`

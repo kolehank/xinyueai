@@ -1,4 +1,4 @@
-const PENDING_CREATION_PROMPT_KEY = 'xinyue:pending-creation-prompt:v2'
+const PENDING_CREATION_PROMPT_KEY = 'daosheng:pending-creation-prompt:v2'
 
 export type PromptTransferType = 'IMAGE' | 'VIDEO' | 'TEXT' | 'COMMERCE'
 

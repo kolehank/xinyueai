@@ -119,7 +119,7 @@ def size_options(options: dict, limits: dict) -> tuple[int, int]:
 async def upload_image(client: httpx.AsyncClient, task_id: str, source: bytes, filename: str) -> str:
     response = await client.post(
         f"{COMFYUI_URL}/upload/image",
-        files={"image": (f"xinyue-{task_id}-{Path(filename).name}", source, "application/octet-stream")},
+        files={"image": (f"daosheng-{task_id}-{Path(filename).name}", source, "application/octet-stream")},
         data={"type": "input", "overwrite": "true"},
     )
     if response.status_code >= 400:
@@ -156,7 +156,7 @@ async def execute_workflow(task_id: str, spec: dict, prompt: str, options: dict,
         prompt_id = str(uuid.uuid4())
         async with registry_lock:
             active_tasks[task_id] = prompt_id
-        response = await client.post(f"{COMFYUI_URL}/prompt", json={"prompt": workflow, "client_id": f"xinyue-{task_id}", "prompt_id": prompt_id})
+        response = await client.post(f"{COMFYUI_URL}/prompt", json={"prompt": workflow, "client_id": f"daosheng-{task_id}", "prompt_id": prompt_id})
         if response.status_code >= 400:
             raise HTTPException(status_code=502, detail=f"ComfyUI rejected workflow: {response.text[:300]}")
 

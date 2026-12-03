@@ -52,7 +52,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The upstream project states that it recreates the visual behaviour of the x.ai bot avatar. The MIT license covers its code, not the x.ai/Grok design or trademarks. Xinyue AI is not affiliated with or endorsed by x.ai.
+The upstream project states that it recreates the visual behaviour of the x.ai bot avatar. The MIT license covers its code, not the x.ai/Grok design or trademarks. DaoSheng AI is not affiliated with or endorsed by x.ai.
 
 ## Lobe Icons MIT License
 

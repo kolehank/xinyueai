@@ -1,6 +1,6 @@
-# Xinyue AI 服务端
+# DaoSheng AI 服务端
 
-Xinyue AI 的 NestJS API、BullMQ 任务处理与业务服务。产品说明见 [README](../README.md)，系统原理见 [ARCHITECTURE](../docs/ARCHITECTURE.md)，部署见 [DEPLOYMENT](../docs/DEPLOYMENT.md)。
+DaoSheng AI 的 NestJS API、BullMQ 任务处理与业务服务。产品说明见 [README](../README.md)，系统原理见 [ARCHITECTURE](../docs/ARCHITECTURE.md)，部署见 [DEPLOYMENT](../docs/DEPLOYMENT.md)。
 
 ## 技术栈
 

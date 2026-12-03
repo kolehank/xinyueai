@@ -31,7 +31,7 @@ npm run admin:dev          # http://localhost:5174/admin/
 | `src/views/xinyue/operations/resource-registry.ts` | 运营中心通用资源的列表列、筛选与操作 |
 | `src/views/xinyue/operations/resource-editor-registry.ts` | 通用资源的编辑表单 |
 | `src/api/xinyue/` | 管理 API 封装 |
-| `src/utils/http/` | 请求封装（Cookie 会话、`X-Xinyue-Request` 头、错误提示） |
+| `src/utils/http/` | 请求封装（Cookie 会话、`X-Daosheng-Request` 头、错误提示） |
 | `src/locales/` | 界面文案（中文、英文） |
 | `src/components/core/` | Art Design Pro 布局与基础组件 |
 

@@ -45,7 +45,7 @@ async function assertNoPageOverflow(page: Page) {
 
 test('管理端登录错误由表单处理且保持登录控制 Cookie 生命周期', async ({ page, request }) => {
   const { email, password } = getE2EAdminCredentials()
-  const mutationHeaders = { 'X-Xinyue-Request': '1' }
+  const mutationHeaders = { 'X-Daosheng-Request': '1' }
   const consoleErrors: string[] = []
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text())
@@ -113,7 +113,7 @@ test('当前 Art 企业后台页面、抽屉与响应式布局可用', async ({ 
   await expect(page.locator('.content-card').first()).toBeVisible()
   await assertNoPageOverflow(page)
   await page.locator('.content-card').first().click()
-  await expect(page.getByRole('heading', { name: '关于 Xinyue AI', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '关于 DaoSheng AI', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: '编辑内容' })).toBeVisible()
   await assertNoPageOverflow(page)
 

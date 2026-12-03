@@ -17,7 +17,7 @@ function installSessionStorage() {
 
 test('创作提示词只消费当前结构化传输格式', () => {
   const values = installSessionStorage()
-  values.set('xinyue:pending-creation-prompt:v2', '旧版纯文本提示词')
+  values.set('daosheng:pending-creation-prompt:v2', '旧版纯文本提示词')
   assert.equal(consumeCreationPrompt('IMAGE'), null)
 
   stageCreationPrompt({ type: 'VIDEO', prompt: '生成视频', title: '标题', sourceName: '提示词库' })

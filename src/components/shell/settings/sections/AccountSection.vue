@@ -26,7 +26,7 @@ const siteName = useSiteName()
 
 const loginMethodLabels = { password: '邮箱 / 密码', email: '邮箱验证码', linuxdo: 'Linux.do', community: '第三方账号' } as const
 const loginMethodLabel = computed(() => loginMethodLabels[(auth.session?.provider || 'community') as keyof typeof loginMethodLabels] ?? loginMethodLabels.community)
-const hasPublicEmail = computed(() => Boolean(auth.session?.email && !auth.session.email.endsWith('@auth.xinyue.local')))
+const hasPublicEmail = computed(() => Boolean(auth.session?.email && !auth.session.email.endsWith('@auth.daosheng.local')))
 const accountIdentityLabel = computed(() => hasPublicEmail.value ? '电子邮件' : '用户名')
 const accountIdentityHint = computed(() => hasPublicEmail.value ? '已绑定邮箱' : '此账户未绑定邮箱')
 const accountIdentity = computed(() => hasPublicEmail.value ? auth.session?.email : auth.session?.username || auth.displayName)

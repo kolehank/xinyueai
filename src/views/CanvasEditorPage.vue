@@ -455,7 +455,7 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const studio = useStudioStore()
-const flow = useVueFlow('xinyue-canvas')
+const flow = useVueFlow('daosheng-canvas')
 const { fitView, setViewport, setCenter, screenToFlowCoordinate } = flow
 const nodes = ref<FlowNode[]>([])
 const edges = ref<FlowEdge[]>([])
@@ -1029,7 +1029,7 @@ function createNodeFromMenu(kind: CanvasNodeKind) {
 }
 
 async function handleCanvasDrop(event: DragEvent) {
-  const rawAsset = event.dataTransfer?.getData('application/x-xinyue-canvas-asset')
+  const rawAsset = event.dataTransfer?.getData('application/x-daosheng-canvas-asset')
   if (rawAsset) {
     try {
       const asset = JSON.parse(rawAsset) as CanvasAssetPanelItem

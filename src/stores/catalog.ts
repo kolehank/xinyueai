@@ -92,8 +92,8 @@ export interface ChatHomeContent {
 export type ChatRecommendation = { title: string; prompt: string; targetUrl?: string; source?: string; sourceUrl?: string; publishedAt?: string }
 type RecommendationResponse = { enabled?: boolean; items?: ChatRecommendation[]; pool?: ChatRecommendation[]; limit?: number; updatedAt?: string }
 
-const recommendationCacheKey = 'xinyue:chat:recommendations:v2'
-const catalogPresetCacheKey = 'xinyue:catalog:preset:v1'
+const recommendationCacheKey = 'daosheng:chat:recommendations:v2'
+const catalogPresetCacheKey = 'daosheng:catalog:preset:v1'
 
 function readCachedPreset(): Pick<PublicCatalogSettings, 'chatUiPreset'> {
   if (typeof window === 'undefined') return { chatUiPreset: 'gpt' }
@@ -341,7 +341,7 @@ export const useCatalogStore = defineStore('catalog', {
       } catch {
         if (!hadUsableSettings) {
           this.settings = { ...emptySettings }
-          this.loadError = `暂时无法连接 ${this.settings.siteName || 'DS AI'} 服务，请确认服务已启动后重试。`
+          this.loadError = `暂时无法连接 ${this.settings.siteName || 'DaoSheng AI'} 服务，请确认服务已启动后重试。`
         }
       } finally {
         pendingLoad = null

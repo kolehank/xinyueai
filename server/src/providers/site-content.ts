@@ -36,7 +36,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ],
     previewNav: ['新对话', 'AI 创作', '电商中心', '办公中心', '工作空间'],
     trustTitle: '创作可以大胆，关键信息不能靠猜。',
-    trustDescription: 'DS AI 会利用当前对话和你提供的资料继续工作；涉及事实信息时，只使用有依据的内容。',
+    trustDescription: 'DaoSheng AI 会利用当前对话和你提供的资料继续工作；涉及事实信息时，只使用有依据的内容。',
     trustItems: [{ title: '上下文持续可用，作品统一留存', description: '项目里的对话、文件和生成结果统一保留，可从明确版本继续处理。' }, { title: '有依据的信息，才写进商业内容', description: '包装、卖点、参数和适用范围由你提供并确认，不把猜测包装成事实。' }],
     linksTitle: '把当前任务，接到合适的下一步。',
     linksDescription: '根据现在要完成的内容，继续了解相关能力和使用方式。',
@@ -46,7 +46,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     finalTitle: '从今天要完成的事开始。',
     finalDescription: '提出一个问题、生成素材或发起办公任务，选择当前任务就可以开始。',
     footerDescription: '在同一个平台完成 AI 对话、视觉创作、办公任务和团队协作。',
-    copyright: '© 2026 DS AI. 保留所有权利。',
+    copyright: '© 2026 DaoSheng AI. 保留所有权利。',
   },
 }
 

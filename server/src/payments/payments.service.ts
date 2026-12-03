@@ -320,7 +320,7 @@ export class PaymentsService {
 
   private async resolveOrder(userId: string, input: CheckoutInput) {
     const settings = await this.prisma.systemSetting.findUnique({ where: { id: 'global' } })
-    const brandName = settings?.siteName || 'DS AI'
+    const brandName = settings?.siteName || 'DaoSheng AI'
     if (input.orderType === 'SUBSCRIPTION') {
       const row = await this.prisma.subscriptionOrder.findFirst({ where: { id: input.orderId, userId, status: 'PENDING' }, include: { plan: { select: { name: true } } } })
       if (!row) throw new NotFoundException('待支付订阅订单不存在')

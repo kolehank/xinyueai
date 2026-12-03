@@ -169,7 +169,9 @@ export class ObjectStorageService {
     if (this.activeDriver !== 's3') return { supported: false, driver: this.activeDriver, rules: [], message: '本地存储不需要 Bucket 生命周期规则' }
     try {
       const response = await this.s3Client().send(new GetBucketLifecycleConfigurationCommand({ Bucket: this.s3Bucket }))
-      const rules = (response.Rules || []).filter((rule) => rule.ID?.startsWith('xinyue-')).map((rule) => ({ id: rule.ID, status: rule.Status, abortIncompleteMultipartUploadDays: rule.AbortIncompleteMultipartUpload?.DaysAfterInitiation, noncurrentVersionExpirationDays: rule.NoncurrentVersionExpiration?.NoncurrentDays }))
+      // 兼容历史品牌前缀：xinyue- 旧规则也视为本程序管理，便于升级后收敛清理。
+      const managedPrefixes = ['daosheng-', 'xinyue-']
+      const rules = (response.Rules || []).filter((rule) => managedPrefixes.some((prefix) => rule.ID?.startsWith(prefix))).map((rule) => ({ id: rule.ID, status: rule.Status, abortIncompleteMultipartUploadDays: rule.AbortIncompleteMultipartUpload?.DaysAfterInitiation, noncurrentVersionExpirationDays: rule.NoncurrentVersionExpiration?.NoncurrentDays }))
       return { supported: true, driver: 's3' as const, bucket: this.s3Bucket, rules }
     } catch (error) {
       const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode
@@ -188,9 +190,9 @@ export class ObjectStorageService {
       if (status !== 404 && (error as { name?: string }).name !== 'NoSuchLifecycleConfiguration') throw error
     }
     const rules: LifecycleRule[] = [
-      ...existing.filter((rule) => !rule.ID?.startsWith('xinyue-')),
-      { ID: 'xinyue-abort-incomplete-uploads', Status: 'Enabled', Filter: { Prefix: '' }, AbortIncompleteMultipartUpload: { DaysAfterInitiation: abortDays } },
-      { ID: 'xinyue-expire-noncurrent-versions', Status: 'Enabled', Filter: { Prefix: '' }, NoncurrentVersionExpiration: { NoncurrentDays: noncurrentDays } },
+      ...existing.filter((rule) => !(rule.ID?.startsWith('daosheng-') || rule.ID?.startsWith('xinyue-'))),
+      { ID: 'daosheng-abort-incomplete-uploads', Status: 'Enabled', Filter: { Prefix: '' }, AbortIncompleteMultipartUpload: { DaysAfterInitiation: abortDays } },
+      { ID: 'daosheng-expire-noncurrent-versions', Status: 'Enabled', Filter: { Prefix: '' }, NoncurrentVersionExpiration: { NoncurrentDays: noncurrentDays } },
     ]
     await this.s3Client().send(new PutBucketLifecycleConfigurationCommand({ Bucket: this.s3Bucket, LifecycleConfiguration: { Rules: rules } }))
     return this.lifecycleStatus()

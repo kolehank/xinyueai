@@ -46,7 +46,7 @@ export class ExportsProcessor extends WorkerHost implements OnModuleInit {
     const claimed = await this.prisma.exportJob.updateMany({ where: { id: job.data.exportId, status: ExportJobStatus.QUEUED, expiresAt: { gt: new Date() } }, data: { status: ExportJobStatus.RUNNING, startedAt: new Date(), error: '' } })
     if (!claimed.count) return
 
-    const fileName = `xinyue-export-${job.data.exportId}.json`
+    const fileName = `daosheng-export-${job.data.exportId}.json`
     const filePath = join(EXPORT_DIR, fileName)
     try {
       await mkdir(EXPORT_DIR, { recursive: true })

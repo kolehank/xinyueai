@@ -56,7 +56,7 @@ export async function loginAdminByApi(page: Page) {
   // Authenticated E2E writes must satisfy the same-origin mutation guard.
   // This helper is only used by the user workspace/canvas suites, so the
   // marker never leaks into the Admin suite's third-party Iconify requests.
-  await page.context().setExtraHTTPHeaders({ 'X-Xinyue-Request': '1' })
+  await page.context().setExtraHTTPHeaders({ 'X-Daosheng-Request': '1' })
   if (cachedSessionCookie) {
     await page.context().addCookies([cachedSessionCookie])
     return

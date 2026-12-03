@@ -148,7 +148,7 @@ async function upload(event: Event) {
 }
 
 function startAssetDrag(event: DragEvent, asset: CanvasAssetPanelItem) {
-  event.dataTransfer?.setData('application/x-xinyue-canvas-asset', JSON.stringify(asset))
+  event.dataTransfer?.setData('application/x-daosheng-canvas-asset', JSON.stringify(asset))
   if (event.dataTransfer) event.dataTransfer.effectAllowed = 'copy'
   emit('dragAsset', asset)
 }

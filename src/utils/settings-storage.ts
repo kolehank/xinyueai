@@ -1,4 +1,6 @@
-const SETTINGS_STORAGE_KEY = 'xinyue:settings'
+const SETTINGS_STORAGE_KEY = 'daosheng:settings'
+/** 历史品牌存储键：升级后无感迁移，旧键读取后复制到新键并删除。 */
+const LEGACY_SETTINGS_STORAGE_KEY = 'xinyue:settings'
 
 export interface PendingSettingsSync {
   appearance?: string
@@ -31,7 +33,16 @@ export interface StoredSettings extends Record<string, unknown> {
 
 export function readStoredSettings(): StoredSettings {
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) || '{}')
+    let raw = localStorage.getItem(SETTINGS_STORAGE_KEY)
+    if (raw === null) {
+      // 首次升级：迁移历史品牌键，避免用户主题/语言/引导状态丢失
+      raw = localStorage.getItem(LEGACY_SETTINGS_STORAGE_KEY)
+      if (raw !== null) {
+        localStorage.setItem(SETTINGS_STORAGE_KEY, raw)
+        localStorage.removeItem(LEGACY_SETTINGS_STORAGE_KEY)
+      }
+    }
+    const value: unknown = JSON.parse(raw || '{}')
     return value && typeof value === 'object' && !Array.isArray(value)
       ? value as StoredSettings
       : {}

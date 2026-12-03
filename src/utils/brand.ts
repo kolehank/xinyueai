@@ -3,20 +3,20 @@
  * useSiteName 组合式封装见 src/composables/useSiteName.ts。
  */
 
-/** 后台未配置品牌名（或加载失败）时的统一兜底品牌名。本人拍板：默认 "DS AI"。 */
-export const FALLBACK_SITE_NAME = 'DS AI'
+/** 后台未配置品牌名（或加载失败）时的统一兜底品牌名。默认 "DaoSheng AI"。 */
+export const FALLBACK_SITE_NAME = 'DaoSheng AI'
 
-/** 文档标题：配置了品牌名用品牌名，否则回落默认；空页面标题或旧静态默认标题（index.html 的 DS AI）时由品牌完全接管，不拼接。 */
+/** 文档标题：配置了品牌名用品牌名，否则回落默认；空页面标题或旧静态默认标题（index.html 的 DaoSheng AI）时由品牌完全接管，不拼接。 */
 export function resolveDocumentTitle(pageTitle: string, siteName: string) {
   const brand = siteName || FALLBACK_SITE_NAME
   return pageTitle && pageTitle !== brand && pageTitle !== FALLBACK_SITE_NAME ? `${pageTitle} | ${brand}` : brand
 }
 
-/** meta[name=description] 开头若仍是 index.html 静态默认标题 "DS AI"，替换为配置的品牌名；品牌名为空时保持原样。 */
+/** meta[name=description] 开头若仍是 index.html 静态默认标题 "DaoSheng AI"，替换为配置的品牌名；品牌名为空时保持原样。 */
 export function resolveMetaDescription(content: string, siteName: string) {
   const brand = siteName.trim()
   if (!brand || brand === FALLBACK_SITE_NAME) return content
-  return content.replace(/^DS AI/, brand)
+  return content.replace(/^DaoSheng AI/, brand)
 }
 
 /** 应用品牌资产：favicon 跟随 siteLogoUrl（空值时还原/保留静态默认 favicon）。 */

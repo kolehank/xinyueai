@@ -152,7 +152,7 @@
   },
   "login": {
     "leftView": {
-      "title": "Xinyue AI operations console",
+      "title": "DaoSheng AI operations console",
       "subTitle": "Manage models, users, moderation, and billing for the creation workspace"
     },
     "title": "Welcome back",

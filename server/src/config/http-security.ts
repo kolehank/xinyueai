@@ -1,6 +1,6 @@
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 
-export const COOKIE_MUTATION_HEADER = 'x-xinyue-request'
+export const COOKIE_MUTATION_HEADER = 'x-daosheng-request'
 
 export type TrustProxySetting = false | string | string[] | ((addr: string, hop: number) => boolean)
 
