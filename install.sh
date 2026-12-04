@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 # One-command installer. It writes generated secrets to the local,
 # Git-ignored .env.production file; the administrator is created in /install.
+# 独立发布前将 DAOSHENG_REPO 默认值替换为 DaoSheng AI 自有仓库（GitHub 改名后旧地址自动重定向）。
 REPO_URL="${DAOSHENG_REPO:-https://github.com/qiantingwl/xinyueai.git}"
 APP_DIR="${DAOSHENG_DIR:-daoshengai}"
 die() { printf '安装失败：%s\n' "$*" >&2; exit 1; }

@@ -10,7 +10,7 @@
 
 | 服务 | 作用 | 默认暴露 |
 | --- | --- | --- |
-| `frontend` | Nginx、用户端和管理端静态文件、API 反向代理 | 默认绑定 `0.0.0.0:8080`，是唯一宿主机 Web 入口（可通过 `XINYUE_HTTP_BIND`/`XINYUE_HTTP_PORT` 修改） |
+| `frontend` | Nginx、用户端和管理端静态文件、API 反向代理 | 默认绑定 `0.0.0.0:8080`，是唯一宿主机 Web 入口（可通过 `DAOSHENG_HTTP_BIND`/`DAOSHENG_HTTP_PORT` 修改） |
 | `backend` | NestJS API、BullMQ Worker、迁移和幂等初始化 | 容器 `3100` |
 | `postgres` | 主业务数据库 | 仅 Compose 内网 |
 | `redis` | 队列、缓存和任务状态 | 仅 Compose 内网 |
@@ -34,9 +34,9 @@ cp .env.production.example .env.production
 
 必须修改 `.env.production` 中的 `POSTGRES_PASSWORD`、`SESSION_SECRET`、`CREDENTIAL_ENCRYPTION_KEY`、`INSTALL_TOKEN` 和 `LOCAL_WORKER_TOKEN`，所有系统令牌均不得少于 32 位且不能使用占位值。`INSTALL_TOKEN` 只用于授权首次管理员创建，不能放入 URL、日志或工单。管理员账号通过首次访问 `/install` 页面创建，生产启动不会回退到固定管理员密码。
 
-一键安装默认把唯一的 Frontend/Nginx Web 入口绑定到 `0.0.0.0`，安装完成后可直接访问终端输出的 `http://服务器IP:实际端口/`，并通过 `/install` 创建首次管理员。安装脚本在首次生成配置时从 `8080` 开始检测；若端口已占用，会递增选择可用端口并写回 `XINYUE_HTTP_PORT`。已有 `.env.production` 或显式设置的 `XINYUE_HTTP_PORT` 不会被静默替换，冲突时安装会退出并提示用户选择端口。
+一键安装默认把唯一的 Frontend/Nginx Web 入口绑定到 `0.0.0.0`，安装完成后可直接访问终端输出的 `http://服务器IP:实际端口/`，并通过 `/install` 创建首次管理员。安装脚本在首次生成配置时从 `8080` 开始检测；若端口已占用，会递增选择可用端口并写回 `DAOSHENG_HTTP_PORT`。已有 `.env.production` 或显式设置的 `DAOSHENG_HTTP_PORT` 不会被静默替换，冲突时安装会退出并提示用户选择端口。
 
-Backend `3100`、PostgreSQL `5432` 和 Redis `6379` 只在 Compose 网络内开放，绝不映射到宿主机。手工部署可以设置 `XINYUE_HTTP_BIND=127.0.0.1`，仅供本机访问或由外部反向代理转发。
+Backend `3100`、PostgreSQL `5432` 和 Redis `6379` 只在 Compose 网络内开放，绝不映射到宿主机。手工部署可以设置 `DAOSHENG_HTTP_BIND=127.0.0.1`，仅供本机访问或由外部反向代理转发。
 
 重要：Compose 的 `--env-file` 用于解析 `${POSTGRES_PASSWORD}`，而 `backend.env_file` 仍读取根目录的 `.env.production`。两者都需要，因此后续命令始终保留 `--env-file .env.production`。
 
@@ -79,9 +79,9 @@ EXTERNAL_SKILL_MARKET_ENABLED=true           # 能力中心「外部市场」只
 使用反向代理时，将 Web 入口改为回环绑定，再把代理转发到 `127.0.0.1:实际端口`：
 
 ```dotenv
-XINYUE_HTTP_BIND=127.0.0.1
-WEB_ORIGIN=https://xinyue.example.com
-PUBLIC_BASE_URL=https://xinyue.example.com
+DAOSHENG_HTTP_BIND=127.0.0.1
+WEB_ORIGIN=https://daosheng.example.com
+PUBLIC_BASE_URL=https://daosheng.example.com
 COOKIE_SECURE=true
 TRUST_PROXY=1
 ```
@@ -117,9 +117,9 @@ docker compose --env-file .env.production -f docker-compose.prod.yml up -d --bui
 
 生产数据位于以下 Docker Volume：
 
-- `xinyue_postgres`：PostgreSQL 数据
-- `xinyue_redis`：Redis AOF 和队列状态
-- `xinyue_uploads`：本地存储模式下的用户上传与生成文件；切换 S3 后仍需保留，直到历史本地资产迁移完成
+- `daosheng_postgres`：PostgreSQL 数据
+- `daosheng_redis`：Redis AOF 和队列状态
+- `daosheng_uploads`：本地存储模式下的用户上传与生成文件；切换 S3 后仍需保留，直到历史本地资产迁移完成
 
 升级前至少备份数据库、上传文件和运行配置：
 
@@ -147,7 +147,7 @@ npm run restore:production -- --source=backups/2026-08-17_00-00-00-000 --confirm
 STORAGE_DRIVER=s3
 S3_ENDPOINT=https://你的对象存储端点
 S3_REGION=auto
-S3_BUCKET=xinyue-assets
+S3_BUCKET=daosheng-assets
 S3_ACCESS_KEY_ID=你的访问标识
 S3_SECRET_ACCESS_KEY=你的访问密钥
 S3_FORCE_PATH_STYLE=false
@@ -167,7 +167,7 @@ AWS S3 可留空 `S3_ENDPOINT` 并填写真实 Region；部分自建兼容服务
 迁移进度直接由未处于活动存储的 `Asset` 数量计算，不依赖进程内状态；后端重启或单批失败后可以继续执行。冲突、源文件缺失或校验失败的记录会保留原存储位置，不会删除源文件。迁移时仍需注意：
 
 - 切换到 S3 后不会在后台静默搬运历史文件，必须由管理员明确启动迁移。
-- 历史本地资产未迁移前必须继续挂载并备份 `xinyue_uploads`。
+- 历史本地资产未迁移前必须继续挂载并备份 `daosheng_uploads`。
 - 数据库中仍存在 S3 资产时，必须保留对应 Bucket 和可读取该 Bucket 的凭据。
 - 不要绕过管理端迁移流程手工复制后直接删除源文件。
 - S3/R2 的版本控制、生命周期、跨区域复制和备份由对象存储侧配置，数据库备份不能代替对象备份。
@@ -216,7 +216,7 @@ API 地址：http://image-worker:8080
 访问令牌：LOCAL_WORKER_TOKEN 的值
 ```
 
-执行渠道检测后，使用发现的 `rembg` 能力创建图片模型、绑定路由、配置价格和用户分组，再发布对应图片工具。模型缓存保存在 `xinyue_worker_models`，七天幂等结果缓存保存在 `xinyue_worker_data`；两者都不进入 Git。完整接口和取消语义见 [WORKER_PROTOCOL.md](WORKER_PROTOCOL.md)。
+执行渠道检测后，使用发现的 `rembg` 能力创建图片模型、绑定路由、配置价格和用户分组，再发布对应图片工具。模型缓存保存在 `daosheng_worker_models`，七天幂等结果缓存保存在 `daosheng_worker_data`；两者都不进入 Git。完整接口和取消语义见 [WORKER_PROTOCOL.md](WORKER_PROTOCOL.md)。
 
 其余图片 Worker 按需启动，不需要时不要构建。`iopaint` 和 `realesrgan` 当前属于未认证的实验 profile，不得作为生产能力启用；只有在完成各自 README 中的依赖、漏洞和推理验收后，才可以在隔离 staging 使用：
 
@@ -275,7 +275,7 @@ curl -fsS http://localhost:8080/v1/health/ready
 - `env file .env.production not found`：先复制 `.env.production.example`。
 - 登录后仍提示未授权：检查 `WEB_ORIGIN`、`COOKIE_SECURE`、代理的 `X-Forwarded-Proto` 和系统时间。
 - 后端反复重启：查看迁移日志，确认数据库可连接且用户有建表权限。
-- 上传失败：检查反向代理请求体上限和 `xinyue_uploads` Volume 的可写状态。
+- 上传失败：检查反向代理请求体上限和 `daosheng_uploads` Volume 的可写状态。
 - S3 上传或下载失败：检查 Bucket、Region、Endpoint、路径风格、凭据权限和服务器时间；管理端系统健康应返回当前存储驱动和 Bucket。
 
 ## 6. 手工 Node.js 部署

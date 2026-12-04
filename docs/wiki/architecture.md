@@ -1,7 +1,7 @@
-# xinyueai 架构与验证边界
+# DaoSheng AI 架构与验证边界
 
 - **定位**：自托管一站式 AI 工作站平台（多模型网关 + 计费/订阅/支付 + Vue 3 用户端 + NestJS API + 管理后台 + 可选 Python 图片工具 Worker）。[来源: RESEARCH.md, package.json]
-- **默认分支**：`main`（fork 自 `qiantingwl/xinyueai`，当前 origin 为 `kolehank/xinyueai`）。[来源: git remote -v]
+- **默认分支**：`main`（当前 origin 为 `kolehank/xinyueai`，上游对齐源为 `qiantingwl/xinyueai`）。品牌全面更名为 DaoSheng AI 后，仓库在独立产品发布前应迁移到自己的 GitHub 组织/仓库。
 
 ## 三端模块结构（修改须注意包边界）
 1. **用户端（根目录）**：Vue 3.5 + Vite 7 + Pinia + Vue Flow（`src/`、`package.json`），使用 `npm` 管理依赖。[来源: package.json, build.yml]

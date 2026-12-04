@@ -1,4 +1,4 @@
-# xinyueai Knowledge Wiki
+# DaoSheng AI Knowledge Wiki
 
 > 本目录存放面向开发与评审 Agent 的**慢变化项目知识**（多包架构、CI 门禁、决策与已否决方案），用作任务调研起点。  
 > 原则：**每条结论带出处（Provenance）**、**冲突显式保留不静默覆盖**、**具体实现以真实源码为准**。

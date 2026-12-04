@@ -55,8 +55,8 @@ src/                         用户端（Vue 3）
   styles/                    tokens.css 与各域样式，见 DESIGN_SYSTEM.md
 admin/                       管理端（Art Design Pro 二次开发）
   src/router/modules/enterprise.ts   业务路由与菜单
-  src/views/xinyue/          业务页面
-  src/api/xinyue/            管理 API 封装
+  src/views/daosheng/          业务页面
+  src/api/daosheng/            管理 API 封装
 server/                      NestJS API
   src/<domain>/              按业务域划分的 Module / Controller / Service / Processor
   prisma/schema.prisma       数据库结构

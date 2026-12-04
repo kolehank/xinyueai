@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/xinyue-chat.png" alt="DaoSheng AI 对话工作区" width="86%" />
+  <img src="docs/images/daosheng-chat.png" alt="DaoSheng AI 对话工作区" width="86%" />
 </p>
 
 **亮点一览**
@@ -74,21 +74,21 @@
 
 | 对话工作区 | AI 创作 |
 | --- | --- |
-| ![对话](docs/images/xinyue-chat.png) | ![创作](docs/images/xinyue-creation.png) |
+| ![对话](docs/images/daosheng-chat.png) | ![创作](docs/images/daosheng-creation.png) |
 
 | 电商中心 | 办公中心 |
 | --- | --- |
-| ![电商中心](docs/images/xinyue-commerce.png) | ![办公中心](docs/images/xinyue-office.png) |
+| ![电商中心](docs/images/daosheng-commerce.png) | ![办公中心](docs/images/daosheng-office.png) |
 
 | 提示词库 | 无限画布 |
 | --- | --- |
-| ![提示词库](docs/images/xinyue-prompts.png) | ![无限画布](docs/images/xinyue-canvases.png) |
+| ![提示词库](docs/images/daosheng-prompts.png) | ![无限画布](docs/images/daosheng-canvases.png) |
 
 | 工作空间 | 能力中心 |
 | --- | --- |
-| ![工作空间](docs/images/xinyue-workspace.png) | ![能力中心](docs/images/xinyue-capability-center.png) |
+| ![工作空间](docs/images/daosheng-workspace.png) | ![能力中心](docs/images/daosheng-capability-center.png) |
 
-![管理后台](docs/images/xinyue-admin-dashboard.png)
+![管理后台](docs/images/daosheng-admin-dashboard.png)
 
 截图由 `npm run screenshots:demo` 在本地测试环境生成，不含密钥和用户隐私数据。
 
@@ -96,10 +96,12 @@
 
 ### Docker 一键部署
 
+> 独立发布前请将下方地址替换为 DaoSheng AI 自有仓库（GitHub 改名后旧地址会自动重定向）。
+
 在 Linux / macOS 服务器上执行：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/qiantingwl/xinyueai/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/<your-org>/daoshengai/main/install.sh | bash
 ```
 
 已经克隆仓库时，也可以直接运行 `./install.sh`。
@@ -113,8 +115,9 @@ curl -fsSL https://raw.githubusercontent.com/qiantingwl/xinyueai/main/install.sh
 需要自己指定域名、存储或反向代理时：
 
 ```bash
-git clone https://github.com/qiantingwl/xinyueai.git
-cd xinyueai
+# <your-org>/daoshengai 为 DaoSheng AI 自有仓库地址（发布前替换）
+git clone https://github.com/<your-org>/daoshengai.git
+cd daoshengai
 cp .env.production.example .env.production
 # 编辑 .env.production：数据库密码、SESSION_SECRET、CREDENTIAL_ENCRYPTION_KEY、INSTALL_TOKEN、LOCAL_WORKER_TOKEN
 docker compose --env-file .env.production -f docker-compose.prod.yml up -d --build
@@ -127,8 +130,9 @@ docker compose --env-file .env.production -f docker-compose.prod.yml up -d --bui
 需要 Node.js 20.19+（推荐 22）、pnpm 10 和 Docker：
 
 ```bash
-git clone https://github.com/qiantingwl/xinyueai.git
-cd xinyueai
+# <your-org>/daoshengai 为 DaoSheng AI 自有仓库地址（发布前替换）
+git clone https://github.com/<your-org>/daoshengai.git
+cd daoshengai
 npm ci
 npm --prefix server ci
 pnpm --dir admin install --frozen-lockfile

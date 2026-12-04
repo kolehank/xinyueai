@@ -1,6 +1,6 @@
-# Xinyue AI 管理端
+# DaoSheng AI 管理端
 
-Xinyue AI 的运营管理后台，基于 [Art Design Pro](https://github.com/Daymychen/art-design-pro)（MIT）二次开发，技术栈为 Vue 3、TypeScript、Vite、Element Plus、Tailwind CSS 4 与 ECharts。上游许可证见 [LICENSE](./LICENSE)。
+DaoSheng AI 的运营管理后台，基于 [Art Design Pro](https://github.com/Daymychen/art-design-pro)（MIT）二次开发，技术栈为 Vue 3、TypeScript、Vite、Element Plus、Tailwind CSS 4 与 ECharts。上游许可证见 [LICENSE](./LICENSE)。
 
 产品说明见仓库根目录 [README](../README.md)，系统原理见 [ARCHITECTURE](../docs/ARCHITECTURE.md)。
 
@@ -27,10 +27,10 @@ npm run admin:dev          # http://localhost:5174/admin/
 | 位置 | 内容 |
 | --- | --- |
 | `src/router/modules/enterprise.ts` | 业务路由与菜单 |
-| `src/views/xinyue/` | 业务页面：客户、模型与渠道、内容、AI 能力、运营中心、商业化、系统配置 |
-| `src/views/xinyue/operations/resource-registry.ts` | 运营中心通用资源的列表列、筛选与操作 |
-| `src/views/xinyue/operations/resource-editor-registry.ts` | 通用资源的编辑表单 |
-| `src/api/xinyue/` | 管理 API 封装 |
+| `src/views/daosheng/` | 业务页面：客户、模型与渠道、内容、AI 能力、运营中心、商业化、系统配置 |
+| `src/views/daosheng/operations/resource-registry.ts` | 运营中心通用资源的列表列、筛选与操作 |
+| `src/views/daosheng/operations/resource-editor-registry.ts` | 通用资源的编辑表单 |
+| `src/api/daosheng/` | 管理 API 封装 |
 | `src/utils/http/` | 请求封装（Cookie 会话、`X-Daosheng-Request` 头、错误提示） |
 | `src/locales/` | 界面文案（中文、英文） |
 | `src/components/core/` | Art Design Pro 布局与基础组件 |

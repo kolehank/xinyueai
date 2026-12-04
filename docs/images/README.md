@@ -4,36 +4,36 @@
 
 ## 对话工作区
 
-![对话工作区](xinyue-chat.png)
+![对话工作区](daosheng-chat.png)
 
 ## AI 创作
 
-![AI 创作](xinyue-creation.png)
+![AI 创作](daosheng-creation.png)
 
 ## 电商中心
 
-![电商中心](xinyue-commerce.png)
+![电商中心](daosheng-commerce.png)
 
 ## 办公中心
 
-![办公中心](xinyue-office.png)
+![办公中心](daosheng-office.png)
 
 ## 提示词库
 
-![提示词库](xinyue-prompts.png)
+![提示词库](daosheng-prompts.png)
 
 ## 无限画布
 
-![无限画布](xinyue-canvases.png)
+![无限画布](daosheng-canvases.png)
 
 ## 工作空间
 
-![工作空间](xinyue-workspace.png)
+![工作空间](daosheng-workspace.png)
 
 ## 能力中心
 
-![能力中心](xinyue-capability-center.png)
+![能力中心](daosheng-capability-center.png)
 
 ## 企业管理后台
 
-![企业管理后台](xinyue-admin-dashboard.png)
+![企业管理后台](daosheng-admin-dashboard.png)

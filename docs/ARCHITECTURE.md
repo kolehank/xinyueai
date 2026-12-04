@@ -290,7 +290,7 @@ PENDING ──预留+扣费──> RESERVED ──结算──> SETTLED
 
 ### 11.2 管理端
 
-路由在 `admin/src/router/modules/enterprise.ts`，页面在 `admin/src/views/xinyue/`，API 封装在 `admin/src/api/xinyue/`。通用资源页（运营中心）的列表与编辑器由 `resource-registry.ts` 与 `resource-editor-registry.ts` 声明。一级菜单为：仪表盘、客户与权益、模型与生成、内容与插件、AI 能力、工作空间与数据、商业化、运营与安全、业务系统配置。
+路由在 `admin/src/router/modules/enterprise.ts`，页面在 `admin/src/views/daosheng/`，API 封装在 `admin/src/api/daosheng/`。通用资源页（运营中心）的列表与编辑器由 `resource-registry.ts` 与 `resource-editor-registry.ts` 声明。一级菜单为：仪表盘、客户与权益、模型与生成、内容与插件、AI 能力、工作空间与数据、商业化、运营与安全、业务系统配置。
 
 ## 12. 数据模型分组
 

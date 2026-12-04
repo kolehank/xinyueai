@@ -4,7 +4,7 @@
 
 请不要在公开 Issue、讨论区或 Pull Request 中披露可利用的安全漏洞。
 
-请通过 [DaoSheng AI GitHub 仓库](https://github.com/qiantingwl/xinyueai) 私下联系维护者，并提供：
+请通过 [DaoSheng AI GitHub 仓库](https://github.com/qiantingwl/xinyueai)（独立发布前改为自有仓库地址）私下联系维护者，并提供：
 
 - 复现步骤
 - 受影响版本
