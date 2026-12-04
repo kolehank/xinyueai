@@ -255,7 +255,11 @@
 
 <script setup lang="ts">
   import { ElMessage, ElMessageBox } from 'element-plus'
-  import { customerApi as daoshengApi, type AdminUser, type UserGroup } from '@/api/daosheng/customers'
+  import {
+    customerApi as daoshengApi,
+    type AdminUser,
+    type UserGroup
+  } from '@/api/daosheng/customers'
   import { modelApi, type ModelPreset } from '@/api/daosheng/models'
   import { useCompactLayout, useDaoshengAsync } from '@/hooks'
   import { daoshengText as xt } from '@/locales/daosheng'

@@ -46,14 +46,14 @@ try {
     await route.continue()
   })
 
-  await capture('/chat', '.studio-chat', 'xinyue-chat.png')
-  await capture('/image', '.studio-create-page', 'xinyue-creation.png')
-  await capture('/capabilities', '.capability-page', 'xinyue-capability-center.png')
-  await capture('/commerce', '.studio-create-page', 'xinyue-commerce.png')
-  await capture('/office', '.office-center', 'xinyue-office.png')
-  await capture('/prompts?type=image', '.prompt-library-page', 'xinyue-prompts.png')
-  await capture('/canvases', '.canvas-library-page', 'xinyue-canvases.png')
-  await capture('/workspace?tab=projects', '.workspace-main', 'xinyue-workspace.png')
+  await capture('/chat', '.studio-chat', 'daosheng-chat.png')
+  await capture('/image', '.studio-create-page', 'daosheng-creation.png')
+  await capture('/capabilities', '.capability-page', 'daosheng-capability-center.png')
+  await capture('/commerce', '.studio-create-page', 'daosheng-commerce.png')
+  await capture('/office', '.office-center', 'daosheng-office.png')
+  await capture('/prompts?type=image', '.prompt-library-page', 'daosheng-prompts.png')
+  await capture('/canvases', '.canvas-library-page', 'daosheng-canvases.png')
+  await capture('/workspace?tab=projects', '.workspace-main', 'daosheng-workspace.png')
 
   await page.unrouteAll({ behavior: 'wait' })
   await context.clearCookies()
@@ -68,7 +68,7 @@ try {
   await page.getByText('工作台', { exact: true }).first().waitFor({ state: 'visible' })
   await page.locator('.el-notification, .el-message').first().waitFor({ state: 'detached', timeout: 10_000 }).catch(() => {})
   await stabilize()
-  await page.screenshot({ path: resolve(outputDir, 'xinyue-admin-dashboard.png'), fullPage: false })
+  await page.screenshot({ path: resolve(outputDir, 'daosheng-admin-dashboard.png'), fullPage: false })
 } finally {
   await browser.close()
 }

@@ -350,7 +350,11 @@
   import { customerApi, type AdminUser } from '@/api/daosheng/customers'
   import { useDaoshengAsync } from '@/hooks'
   import { daoshengText as xt } from '@/locales/daosheng'
-  import { formatCompactNumber, formatDateTime, formatMoneyCents } from '@/utils/daosheng/formatters'
+  import {
+    formatCompactNumber,
+    formatDateTime,
+    formatMoneyCents
+  } from '@/utils/daosheng/formatters'
   import CommerceMarketingPanel from './CommerceMarketingPanel.vue'
   defineOptions({ name: 'Daosheng' })
   type Cycle = SubscriptionPlan['billingCycle']

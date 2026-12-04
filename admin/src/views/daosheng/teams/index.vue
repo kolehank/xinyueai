@@ -385,7 +385,11 @@
     if (!detail.value) return
     quotaSavingId.value = member.userId
     try {
-      await daoshengApi.saveTeamMemberQuota(detail.value.id, member.userId, member.monthlyCreditLimit)
+      await daoshengApi.saveTeamMemberQuota(
+        detail.value.id,
+        member.userId,
+        member.monthlyCreditLimit
+      )
       ElMessage.success(xt('成员月度限额已更新'))
       await load()
       detail.value = rows.value.find((item) => item.id === detail.value?.id) || detail.value
