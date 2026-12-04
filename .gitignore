@@ -88,3 +88,6 @@ web-dev.log
 web-dev.err.log
 admin-vite.log
 admin-dev.err.log
+
+# tool artifacts
+.commandcode/
